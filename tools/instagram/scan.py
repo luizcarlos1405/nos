@@ -11,10 +11,12 @@ reminder, every image and the text tesseract read in them) and img/. Turning a d
 is a separate step: see "Instagram scan" in CLAUDE.md.
 
 By default (since 2026-11-23) the scan scrolls the account's Following feed (newest first, followed accounts only)
-back to the oldest lastScan, and opens only the new posts of the listed pages: no profile is opened, except for a
-page without a lastScan yet and one the feed didn't reach. --perfis reads every page through its profile instead. The account must follow every page of the list: a page it doesn't follow
-never shows in the feed. The scan checks the account's count of followed accounts against the list, and a page's file
-exists only when it has new posts.
+back to the oldest lastScan, and reads the new posts of the listed pages from the data the feed itself loaded while
+scrolling (since 2026-11-29; FeedData): no post's page is opened, except one whose data the feed didn't bring, and no
+profile, except for a page without a lastScan yet and one the feed didn't reach. --perfis reads every page through its
+profile instead. The account must follow every page of the list: a page it doesn't follow never shows in the feed. The
+scan checks the account's count of followed accounts against the list, and a page's file exists only when it has new
+posts. The images are saved and read in the background while the browser goes on, each slide once per run (Images).
 
 pages.json gets a page's new lastScan and lastPost as soon as that page is done, so a run that stops can simply
 be started again. Needs playwright-cli (npm i -g @playwright/cli) and tesseract with the Portuguese data. The
@@ -42,6 +44,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.request
@@ -836,18 +839,128 @@ FEED_JS = r"""() => {
 }"""
 SCROLL_JS = f'() => JSON.stringify(!window.scrollBy(0, Math.round(innerHeight * {FEED_STEP})))'
 
+# The feed's own data. The page embeds its first posts (a script tag of type application/json that holds
+# xdt_api__v1__feed__timeline__connection) and fetches the next ones as it scrolls, in POSTs to /graphql/query whose
+# answers hold the same connection. Each of its edges' node.media is the post as its own page embeds it: the caption,
+# every slide, the owner, the collaborators (coauthor_producers), the tagged place and the time it was published
+# (taken_at). So the scan reads the posts from what the feed already loaded, the way a person scrolls it, and opens a
+# post's own page only when the feed's data didn't bring it. The answers come from playwright-cli's network log
+# (requests, response-body), which asks Instagram for nothing. Checked on 2026-11-29 against the 22 posts the day's
+# scan had read through their pages: the same captions, collaborators and slides, and the place and the time where
+# the page's reading had got them wrong. Instagram's event reminder (upcoming_event) is not in the feed's data; no post
+# of the dumps since 2026-11-01 had one.
+FEED_DATA_JS = r"""() => JSON.stringify([...document.querySelectorAll('script[type="application/json"]')]
+  .map((s) => s.textContent).filter((t) => t.includes('xdt_api__v1__feed__timeline__connection')))"""
+FEED_ANSWERS = r'/graphql/query|/api/graphql'  # the requests whose answers may hold the feed's next posts
+
+
+def feed_medias(obj):
+    """Every post (an edge's node.media) of the feed's timeline connection anywhere in obj: the page's embedded data
+    or the answer to one of its requests."""
+    found = []
+
+    def walk(o, depth):
+        if depth > 80 or not isinstance(o, (dict, list)):
+            return
+        if isinstance(o, list):
+            for x in o:
+                walk(x, depth + 1)
+            return
+        connection = o.get('xdt_api__v1__feed__timeline__connection')
+        if isinstance(connection, dict):
+            for edge in connection.get('edges') or []:
+                media = ((edge or {}).get('node') or {}).get('media')
+                if isinstance(media, dict) and media.get('code') and media.get('taken_at'):
+                    found.append(media)
+        for value in o.values():
+            walk(value, depth + 1)
+
+    walk(obj, 0)
+    return found
+
+
+def post_from_media(media, url=None):
+    """A post as parse_post gives it, from its data in the feed (feed_medias): no page opened."""
+    best = lambda m: (max((m.get('image_versions2') or {}).get('candidates') or [{}],
+                          key=lambda c: (c.get('width') or 0) * (c.get('height') or 0)).get('url') or '')
+    owner = (media.get('user') or {}).get('username') or ''
+    coauthors = [u.get('username') for u in media.get('coauthor_producers') or [] if (u or {}).get('username')]
+    items = media.get('carousel_media') or [media]
+    slides = [{'src': best(m), 'video': m.get('media_type') == 2} for m in items]
+    event = media.get('upcoming_event') or None
+    return {'url': url or f"https://www.instagram.com/p/{media['code']}/",
+            'when': dt.datetime.fromtimestamp(media['taken_at'], TZ),
+            'caption': ((media.get('caption') or {}).get('text') or '').strip(),
+            'authors': list(dict.fromkeys([*coauthors, owner] if owner else coauthors)),
+            'location': (media.get('location') or {}).get('name') or '',
+            'img': slides[0]['src'] if slides else '',
+            'alt': media.get('accessibility_caption') or items[0].get('accessibility_caption') or '',
+            'video': media.get('media_type') == 2 or bool(slides and slides[0]['video']),
+            'slides': [s for s in slides if s['src']], 'owner': owner,
+            'event': ({'title': event.get('title') or '', 'start': event.get('start_time') or 0,
+                       'end': event.get('end_time') or 0} if isinstance(event, dict) else None)}
+
+
+class FeedData:
+    """The posts the feed loaded, by code (`posts`, each its media): those embedded in the page, and those of every
+    answer the page got while scrolling, read from the browser's network log as they come (the log keeps the
+    bodies for a while only). Each answer goes through a file in a folder of its own until close()."""
+
+    def __init__(self):
+        self.posts, self.read = {}, set()
+        self.folder = tempfile.mkdtemp(prefix='nos-feed-')
+
+    def add(self, obj):
+        for media in feed_medias(obj):
+            self.posts.setdefault(media['code'], media)
+
+    def page(self):
+        """The posts embedded in the feed's page, right after it loads."""
+        for text in evaluate(FEED_DATA_JS):
+            with contextlib.suppress(ValueError):
+                self.add(json.loads(text))
+
+    def answers(self):
+        """The posts of the answers the page got since the last call."""
+        for number in re.findall(r'^(\d+)\. \[POST\] \S+ => \[200\]', pw('requests', '--filter', FEED_ANSWERS), re.M):
+            if number in self.read:
+                continue
+            self.read.add(number)
+            body = pathlib.Path(self.folder) / f'{number}.json'
+            pw('response-body', number, '--filename', str(body))
+            with contextlib.suppress(OSError, ValueError):
+                self.add(json.loads(body.read_text(encoding='utf-8')))
+            with contextlib.suppress(OSError):
+                body.unlink()
+
+    def close(self):
+        shutil.rmtree(self.folder, ignore_errors=True)
+
 
 def read_feed(cutoff):
     """Scrolls the Following feed from its top down to `cutoff`, reading it at every step, and stops at the first
-    warning. Returns (posts, reached, lost, read_at):
-    - posts: the posts published from `cutoff` on, newest first, each {url, code, when, authors, more};
+    warning. Returns (posts, reached, lost, read_at, data):
+    - posts: the posts published from `cutoff` on, newest first, each {url, code, when, authors, more}; with them
+      the posts the feed's data held that its articles didn't show (`hidden`: a step that jumped past them);
     - reached: the publish time down to which the feed was read without a break, as far back as it vouches for
       (before `cutoff` when it went past it; None when it showed nothing);
     - lost: whether it lost the thread, a step that held none of the posts of the step before, where the feed jumped
       and may have skipped some (the reading stops there);
-    - read_at: when the feed's top was read, the next run's starting point."""
+    - read_at: when the feed's top was read, the next run's starting point;
+    - data: what the feed loaded (FeedData), each post's own data."""
     goto(FEED_URL)
     read_at = dt.datetime.now(TZ)
+    data = FeedData()
+    try:
+        posts, reached, lost = scroll_feed(cutoff, data)
+    finally:
+        data.close()
+    return posts, reached, lost, read_at, data
+
+
+def scroll_feed(cutoff, data):
+    """read_feed's scrolling: (posts, reached, lost), and `data` filled with what the feed loaded."""
+    data.page()
     seen, order, previous = set(), [], set()
     reached, past, stale, lost = None, 0, 0, False
     for _ in range(FEED_MAX_STEPS):
@@ -871,7 +984,15 @@ def read_feed(cutoff):
             break
         evaluate(SCROLL_JS)
         pause(1.5, 4)
-    return [p for p in order if p['when'] >= cutoff], reached, lost, read_at
+        data.answers()
+    data.answers()
+    for code, media in data.posts.items():  # in the feed's data, but never on the screen when it was read
+        post = post_from_media(media)
+        if code not in seen and post['when'] >= cutoff:
+            order.append({'code': code, 'kind': 'p', 'url': post['url'], 'when': post['when'], 'more': False,
+                          'head': '', 'hidden': True, 'authors': [a.lower() for a in post['authors']]})
+    order.sort(key=lambda p: p['when'], reverse=True)
+    return [p for p in order if p['when'] >= cutoff], reached, lost
 
 
 def following_count():
@@ -930,6 +1051,8 @@ def feed_list_md(items, went, authors_of, tracked, last, read_at, cutoff):
             where = 'já lido na varredura anterior da página'
         else:
             where = 'página lida pelo perfil, ou fora desta varredura'
+        if it.get('hidden'):
+            where += ' (só nos dados do feed: ele não chegou a aparecer na tela)'
         lines.append(f"| {it['when']:%d/%m %H:%M} | {it['url']} | {', '.join('@' + a for a in authors) or '—'} | {where} |")
     return '\n'.join(lines) + '\n'
 
@@ -951,21 +1074,27 @@ def read_through_feed(pages, settings, run, read_text, images, config, done, int
     cutoff = min(map(last_scan_of, by_feed))
     pause()
     print(f'Feed Seguindo, de agora até {cutoff:%d/%m/%Y %H:%M}: ', end='', flush=True)
-    items, reached, lost, read_at = logged_in(lambda: read_feed(cutoff))
+    items, reached, lost, read_at, data = logged_in(lambda: read_feed(cutoff))
     if reached is None:
         return 'o feed Seguindo não mostrou nenhum post. A conta segue as páginas da lista?'
     print(f'{len(items)} posts.', flush=True)
     vouched = [p for p in by_feed if last_scan_of(p) >= reached]
     intro.append(feed_note(items, cutoff, read_at, reached, lost, len(by_feed) - len(vouched)))
     last = {p['handle'].lower(): last_scan_of(p) for p in vouched}
-    opened = {}
+    opened, from_page = {}, []
 
-    def open_post(item):
+    def open_post(item):  # the post's own data: what the feed loaded, or else its page (opened once)
         if item['url'] not in opened:
-            logged_in(lambda: goto(item['url']))
-            opened[item['url']] = parse_post(item['url'], evaluate(POST_JS))
-            images.add(opened[item['url']])  # saved and read while the browser goes on
-            pause()
+            media = data.posts.get(item['code'])
+            if media:
+                opened[item['url']] = post_from_media(media, item['url'])
+                images.add(opened[item['url']])  # saved and read off the browsing
+            else:
+                logged_in(lambda: goto(item['url']))
+                opened[item['url']] = parse_post(item['url'], evaluate(POST_JS))
+                from_page.append(item['url'])
+                images.add(opened[item['url']])
+                pause()
         return opened[item['url']]
 
     def authors_of(item):  # the post's own authors once it is open, with what the feed's header named
@@ -1015,6 +1144,13 @@ def read_through_feed(pages, settings, run, read_text, images, config, done, int
     if outside:
         intro.append(('1 post do feed é de uma conta fora da lista e ficou de fora' if outside == 1 else
                       f'{outside} posts do feed são de contas fora da lista e ficaram de fora') + ' (veja feed.md).')
+    if opened:
+        text = (f'{len(opened) - len(from_page)} dos {len(opened)} posts abertos vieram dos dados que o próprio feed '
+                'carregou, sem abrir a página deles.')
+        if from_page:
+            text += (f" {len(from_page)} foram abertos um a um, porque os dados do feed não os traziam"
+                     + (': ' + ', '.join(from_page) if len(from_page) <= 10 else '') + '.')
+        intro.append(text)
     (run / 'feed.md').write_text(feed_list_md(items, went, authors_of, tracked, last, read_at, cutoff), encoding='utf-8')
     for page in by_feed:
         if page not in vouched:
@@ -1112,9 +1248,10 @@ def scan_pages(config, settings, pages):
 
 def scan_feed(config, settings, pages):
     """Reads the pages through the account's Following feed into a new dump folder: the feed from its top down to the
-    oldest lastScan, then the posts that are new for one of the pages, opened once each, page by page, writing each
-    page's lastScan and lastPost to pages.json as it goes. A page the feed can't vouch for (one without a lastScan yet,
-    or one whose lastScan is older than where the feed's reading ended) is read through its profile."""
+    oldest lastScan, then the posts that are new for one of the pages, each from the feed's own data (or, when the data
+    lacks it, from its page, opened once), page by page, writing each page's lastScan and lastPost to pages.json as it
+    goes. A page the feed can't vouch for (one without a lastScan yet, or one whose lastScan is older than where the
+    feed's reading ended) is read through its profile."""
     run_scan(pages, lambda run, read_text, images, done, intro, summary:
              read_through_feed(pages, settings, run, read_text, images, config, done, intro, summary))
 
