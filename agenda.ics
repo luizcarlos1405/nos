@@ -1110,7 +1110,7 @@ UID:ev-2026-11-18-arrecadacao-de-sapatos-para-mulheres-e-criancas-21-dias-d
  e-a@nos.dourados.social
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261118
-DTEND;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261211
 SUMMARY:Arrecadação de sapatos para mulheres e crianças (21 Dias de Ativ
  ismo)
 LOCATION:Pontos de arrecadação: escritório da deputada Gleice Jane\, Liv
@@ -1121,14 +1121,15 @@ DESCRIPTION:Organizações: Comitê de Defesa Popular\, Seeb Dourados (Sind
   infantis em bom estado\, em alusão aos 21 Dias de Ativismo pelo Fim da V
  iolência contra as Mulheres\, inspirada em intervenções de outros país
  es em que sapatos simbolizam as vidas de mulheres vítimas da violência e
-  do feminicídio. Em 25/11 os sapatos fazem parte de uma intervenção sim
- bólica na Praça Antônio João e\, depois\, são doados a mulheres e cri
- anças em situação de vulnerabilidade social. Promovida pela deputada es
- tadual Gleice Jane\, pelos vereadores Franklin e Elias Ishy\, pelo Comitê
-  de Defesa Popular e pelo ANDES-SN\, com a Seeb Dourados. Qualquer pessoa 
- pode doar.\n\nFonte: https://www.instagram.com/gleicejanems/p/Df4jY-YMnUX/
- \n\nNa agenda do NOS Dourados: https://nos.dourados.social/agenda#ev-2026-
- 11-18-arrecadacao-de-sapatos-para-mulheres-e-criancas-21-dias-de-a
+  do feminicídio. Em 25/11 os sapatos formaram a intervenção “Passos I
+ nterrompidos pelo Feminicídio”\, no ato da Praça Antônio João\; depo
+ is são doados a mulheres e crianças em situação de vulnerabilidade soc
+ ial. A arrecadação segue até 10/12. Promovida pela deputada estadual Gl
+ eice Jane\, pelos vereadores Franklin e Elias Ishy\, pelo Comitê de Defes
+ a Popular e pelo ANDES-SN\, com a Seeb Dourados. Qualquer pessoa pode doar
+ .\n\nFonte: https://www.instagram.com/gleicejanems/p/Df4jY-YMnUX/\n\nNa ag
+ enda do NOS Dourados: https://nos.dourados.social/agenda#ev-2026-11-18-arr
+ ecadacao-de-sapatos-para-mulheres-e-criancas-21-dias-de-a
 URL:https://nos.dourados.social/agenda#ev-2026-11-18-arrecadacao-de-sapatos
  -para-mulheres-e-criancas-21-dias-de-a
 STATUS:CONFIRMED
@@ -1320,15 +1321,26 @@ DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261127
 SUMMARY:Seminário de Assuntos Estudantis “O papel da juventude na luta a
  ntifascista e anti-imperialista”
+LOCATION:UFGD – CineLab da FALE (24/11) e FADIR (26/11)\, Dourados/MS
 DESCRIPTION:Organização: DCE UFGD (Diretório Central dos e das Estudante
- s da UFGD)\nTipo: Formação\n\nSeminário do DCE UFGD nos dias 24 e 26 de
-  novembro\, um espaço de formação\, debate e organização política pa
- ra encerrar o ano letivo\, aberto a toda a comunidade acadêmica\, com cer
- tificado de horas de extensão. A programação\, o local e o link de insc
- rição ainda vão ser divulgados pelo DCE. Parceiros no cartaz: a PROAE e
-  a PROEX da UFGD e a FUNAEPE.\n\nFonte: https://www.instagram.com/p/DgDkGM
- VJZ_g/\n\nNa agenda do NOS Dourados: https://nos.dourados.social/agenda#ev
- -2026-11-24-seminario-de-assuntos-estudantis-o-papel-da-juventude-na-lut
+ s da UFGD)\nTipo: Formação\n\nSeminário do DCE UFGD (gestão Caminho da
+  Luta)\, um espaço de formação\, debate e organização política para 
+ encerrar o ano letivo\, aberto a toda a comunidade acadêmica\, com certif
+ icado de horas de extensão (inscrição pelo link na bio do DCE e credenc
+ iamento na entrada). Terça\, 24/11\, no CineLab da FALE: credenciamento 
+ às 18h30 e\, às 19h\, a conferência de abertura\, com a Liga Anti-imper
+ ialista e o Movimento Feminino Popular. Quinta\, 26/11\, na FADIR: credenc
+ iamento às 17h30\; às 18h\, a 2ª roda de conversa com estudantes indíg
+ enas da FADIR\, com Amirele Machado (IDGlobal) e Jovelson (assessor juríd
+ ico do MPF em Dourados)\; às 19h\, a aula pública “Povos indígenas e 
+ direitos da natureza na Constituição de 1988”\, com a Prof.ª Dr.ª Li
+ ana Amin da Silva (FADIR/UFGD)\; às 20h\, a mesa de luta pela terra “10
+  anos do Massacre de Kunumi”\, com representantes da Aty Guasu e do jorn
+ al A Nova Democracia\; às 21h30\, o encerramento\, com coffee break. Apoi
+ o\, nos cartazes: a PROAE e a PROEX da UFGD\, a FUNAEPE e a LADIP\, entre 
+ outros.\n\nFonte: https://www.instagram.com/p/DgGxCMBDkNX/\n\nNa agenda do
+  NOS Dourados: https://nos.dourados.social/agenda#ev-2026-11-24-seminario-
+ de-assuntos-estudantis-o-papel-da-juventude-na-lut
 URL:https://nos.dourados.social/agenda#ev-2026-11-24-seminario-de-assuntos-
  estudantis-o-papel-da-juventude-na-lut
 STATUS:CONFIRMED
@@ -1338,28 +1350,27 @@ BEGIN:VEVENT
 UID:ev-2026-11-24-assembleia-extraordinaria-especifica-dos-bancarios-do-bra
  des@nos.dourados.social
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261124
-DTEND;VALUE=DATE:20261125
+DTSTART:20261124T120000Z
+DTEND:20261124T210000Z
 SUMMARY:Assembleia Extraordinária Específica dos bancários do Bradesco e
   do Bradescard
 LOCATION:Online (sistema VotaBem)
 DESCRIPTION:Organização: Seeb Dourados (Sindicato dos Bancários e Trabal
- hadores do Ramo Financeiro de Dourados e Região)\nTipo: Assembleia\nHorá
- rio: até 17h\n\nAssembleia virtual convocada pelo Sindicato dos Bancário
- s de Dourados e Região para os empregados do Bradesco e do Banco Bradesca
- rd votarem o acordo coletivo do Programa de Participação nos Resultados 
- do 2º semestre de 2026 e do Programa de Resultado Bradesco de 2026\, volt
- ados a públicos das unidades de Varejo e Negócios Digitais (Agro\, Cart
- ões\, Crédito Imobiliário\, Consignado\, Produto PF e Produto PJ). A vo
- tação é pelo sistema VotaBem\; o edital está no site do sindicato.\n\n
- Link: https://bancarios.votabem.com.br\nFonte: https://www.instagram.com/p
- /Df7PtMUFzlT/\n\nNa agenda do NOS Dourados: https://nos.dourados.social/ag
- enda#ev-2026-11-24-assembleia-extraordinaria-especifica-dos-bancarios-do-b
- rades
+ hadores do Ramo Financeiro de Dourados e Região)\nTipo: Assembleia\n\nAss
+ embleia virtual convocada pelo Sindicato dos Bancários de Dourados e Regi
+ ão para os empregados do Bradesco e do Banco Bradescard votarem o acordo 
+ coletivo do Programa de Participação nos Resultados do 2º semestre de 2
+ 026 e do Programa de Resultado Bradesco de 2026\, voltados a públicos das
+  unidades de Varejo e Negócios Digitais (Agro\, Cartões\, Crédito Imobi
+ liário\, Consignado\, Produto PF e Produto PJ). A votação é pelo siste
+ ma VotaBem\; o edital está no site do sindicato.\n\nLink: https://bancari
+ os.votabem.com.br\nFonte: https://www.instagram.com/p/Df7PtMUFzlT/\n\nNa a
+ genda do NOS Dourados: https://nos.dourados.social/agenda#ev-2026-11-24-as
+ sembleia-extraordinaria-especifica-dos-bancarios-do-brades
 URL:https://nos.dourados.social/agenda#ev-2026-11-24-assembleia-extraordina
  ria-especifica-dos-bancarios-do-brades
 STATUS:CONFIRMED
-TRANSP:TRANSPARENT
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-11-24-noite-de-homenagens-e-entrega-do-diploma-zumbi-dos-palmar
@@ -1434,6 +1445,29 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ev-2026-11-26-campanha-de-natal-da-retomada-yvu-vera-2-arrecadacao-de-b
+ rin@nos.dourados.social
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261220
+SUMMARY:Campanha de Natal da Retomada Yvu Vera 2: arrecadação de brinqued
+ os e doces
+LOCATION:Escola de Arte Jeguakai – Retomada Yvu Vera 2\, Dourados/MS
+DESCRIPTION:Organizações: Escola de Arte Jeguakai\, Coletivo Koa Kuera\nT
+ ipo: Campanha\n\nA Escola de Arte Jeguakai e o Coletivo Koa Kuera arrecada
+ m brinquedos e doces para o Natal das crianças da Retomada Yvu Vera 2\, e
+ m 19 de dezembro. Qualquer pessoa pode ajudar\, doando ou divulgando: para
+  combinar a doação\, comente no post ou chame a escola no direct do Inst
+ agram.\n\nContato: Direct do @escola_de_artejeguakai\nFonte: https://www.i
+ nstagram.com/p/DgOTKfBt6QJ/\n\nNa agenda do NOS Dourados: https://nos.dour
+ ados.social/agenda#ev-2026-11-26-campanha-de-natal-da-retomada-yvu-vera-2-
+ arrecadacao-de-brin
+URL:https://nos.dourados.social/agenda#ev-2026-11-26-campanha-de-natal-da-r
+ etomada-yvu-vera-2-arrecadacao-de-brin
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ev-2026-11-26-audiencia-publica-emergencia-climatica-e-super-el-nino@no
  s.dourados.social
 DTSTAMP:19700101T000000Z
@@ -1459,16 +1493,45 @@ DTSTART:20261126T230000Z
 DTEND:20261127T000000Z
 SUMMARY:Audiência pública “Povos ancestrais: intolerância\, resistênc
  ia e direitos”
+LOCATION:Câmara Municipal de Dourados\, sala A-7 – Av. Marcelino Pires\,
+  3.600\, Jardim Paulista (Shopping Avenida Center)
 DESCRIPTION:Organização: Câmara Municipal de Dourados\nTipo: Audiência 
- pública\n\nAudiência pública da Câmara Municipal de Dourados com o tem
- a “Povos ancestrais: intolerância\, resistência e direitos”.\n\nFont
- e: https://www.instagram.com/p/DgFdZENyl0U/\n\nNa agenda do NOS Dourados: 
- https://nos.dourados.social/agenda#ev-2026-11-26-audiencia-publica-povos-a
- ncestrais-intolerancia-resistencia-
+ pública\n\nAudiência pública proposta pelo vereador Rogério Yuri\, abe
+ rta a toda a comunidade\, para debater os desafios dos povos ancestrais\, 
+ a luta contra a intolerância e a defesa de direitos. Segundo a Câmara\, 
+ reuniu autoridades\, lideranças religiosas\, representantes de comunidade
+ s tradicionais e a sociedade civil para falar da liberdade religiosa\, do 
+ enfrentamento à discriminação e dos direitos dos povos e comunidades tr
+ adicionais.\n\nFonte: https://www.instagram.com/p/DgL3jadtyuT/\n\nNa agend
+ a do NOS Dourados: https://nos.dourados.social/agenda#ev-2026-11-26-audien
+ cia-publica-povos-ancestrais-intolerancia-resistencia-
 URL:https://nos.dourados.social/agenda#ev-2026-11-26-audiencia-publica-povo
  s-ancestrais-intolerancia-resistencia-
 STATUS:CONFIRMED
 TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2026-11-27-festival-melhor-idade-de-mato-grosso-do-sul-2026@nos.dour
+ ados.social
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261201
+SUMMARY:Festival Melhor Idade de Mato Grosso do Sul 2026
+LOCATION:CTG Querência do Sul – Rodovia Dourados–Itahum
+DESCRIPTION:Organizações: Fundesporte\, Prefeitura de Dourados\nTipo: Fes
+ tival\n\nFestival estadual da pessoa idosa\, do Governo de Mato Grosso do 
+ Sul (Setesc e Fundesporte) em parceria com a Prefeitura de Dourados\, com 
+ delegações de 32 municípios: competições de dança de salão nas cate
+ gorias 60+ e 70+\, apresentações de dança coreografada (folclórica\, l
+ ivre e regional) e as disputas de Miss e Mister Melhor Idade. A abertura f
+ oi na sexta (27)\; no domingo (29)\, cerimônia de premiação e encerrame
+ nto com baile flashback.\n\nFonte: https://www.instagram.com/p/DgIRJnkFi1z
+ /\n\nNa agenda do NOS Dourados: https://nos.dourados.social/agenda#ev-2026
+ -11-27-festival-melhor-idade-de-mato-grosso-do-sul-2026
+URL:https://nos.dourados.social/agenda#ev-2026-11-27-festival-melhor-idade-
+ de-mato-grosso-do-sul-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-11-27-roda-oficial-da-escola-matumbe-de-capoeira-angola@nos.dou
@@ -1501,19 +1564,20 @@ LOCATION:Sucata Cultural – Rua Onofre Pereira de Matos\, 805\, Centro\, D
  ourados/MS
 DESCRIPTION:Organização: Sucata Cultural\nTipo: Festival\n\n1º Festival 
  Multicultural do Ponto de Cultura Sucata Cultural\, do projeto Caminhos da
-  Arte: espetáculos\, cenas curtas\, música\, feira criativa\, movimento 
- de rua e movimento ballroom. Evento gratuito. Propostas selecionadas por c
- hamamento: os shows Gold Times (Danilo Capilé) e Olêolá – Viagem musi
- cal pelas cantigas da infância (Vitória Liz)\; as cenas curtas Nuances d
- o chão ao ar (Natália Barbosa)\, Fire Flows (Ana Flávia Fantinato)\, A 
- pátria de salto alto (Bruno do Santos) e Caso 24 (Carlos Daniel)\; os esp
- etáculos cênicos Rodantes (Junior de Oliveira) e Nossos sonhos (Mariane 
- Rodrigues)\; a Batalha Show\, apresentação de hip-hop (Maria Luiza Álva
- res)\; e a Sucata – Mini Ball (Gisele Vitório Santana).\n\nContato: (67
- ) 99134-4133 (WhatsApp) ou @sucatacultural\nFonte: https://www.instagram.c
- om/sucatacultural/p/DfuvkYoljM5/\n\nNa agenda do NOS Dourados: https://nos
- .dourados.social/agenda#ev-2026-11-28-festival-multicultural-caminhos-da-a
- rte
+  Arte\, com circo\, dança\, teatro\, música\, cultura de rua\, ballroom 
+ e feira criativa. Entrada gratuita. Sábado (28/11): 16h Circo do Rock\, d
+ a Turma de Circo Caminhos da Arte\; 16h30 intervenção artística de Kaio
+  Ramos\; 17h Rodantes – Circo Le Chapeau\; 18h Nossos Sonhos – Mariane
+  Rodrigues\; 19h Batalha Show\, apresentação de hip-hop – Maria Luiza\
+ ; 20h A Pátria de Salto Alto – Bionda Bombshell\; 21h Gold Times – DJ
+  Danilo. Domingo (29/11): 17h Oléolá – Viagem musical pelas cantigas d
+ a infância – Vitória Liz\; 18h Nuances do Chão ao Ar – Natália Ser
+ on\; 19h Sucata – Mini Ball – Gisele Lemarchal (o post da própria bal
+ l\, de 23/11\, diz 20h)\; 20h Fire Flows – Ana Flávia Fantinato\; 21h Q
+ uarteto de Jazz.\n\nContato: (67) 99134-4133 (WhatsApp) ou @sucatacultural
+ \nFonte: https://www.instagram.com/p/DgI5thdo3-u/\n\nNa agenda do NOS Dour
+ ados: https://nos.dourados.social/agenda#ev-2026-11-28-festival-multicultu
+ ral-caminhos-da-arte
 URL:https://nos.dourados.social/agenda#ev-2026-11-28-festival-multicultural
  -caminhos-da-arte
 STATUS:CONFIRMED
@@ -1535,6 +1599,126 @@ DESCRIPTION:Organização: Acervo\nTipo: Feira\n\nA última Brechózada do
  ultima-brechozada-do-ano-no-acervo
 URL:https://nos.dourados.social/agenda#ev-2026-11-28-ultima-brechozada-do-a
  no-no-acervo
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2026-11-29-exposicao-adeus-de-adriano-paes@nos.dourados.social
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261205
+SUMMARY:Exposição ADEUS\, de Adriano Paes
+LOCATION:Casulo – Rua Reinaldo Bianchi\, 398\, Parque Alvorada\, Dourados
+ /MS
+DESCRIPTION:Organização: Casulo\nTipo: Exposição\n\nPinturas e gravuras
+  de Adriano Paes feitas com técnicas que buscaram prolongar a vida útil 
+ de materiais descartáveis\, como as caixas tetra pak\; partindo da crise 
+ climática\, as obras propõem reflexões sobre as desigualdades sociais\,
+  a degradação ambiental e a vida cotidiana em meio às mudanças climát
+ icas. Visitação gratuita\, das 9h às 12h e das 14h às 20h. Projeto con
+ templado pelo FIP 2024\, da Prefeitura de Dourados e da SEMC.\n\nFonte: ht
+ tps://www.instagram.com/p/DgOB8ebt5Uf/\n\nNa agenda do NOS Dourados: https
+ ://nos.dourados.social/agenda#ev-2026-11-29-exposicao-adeus-de-adriano-pae
+ s
+URL:https://nos.dourados.social/agenda#ev-2026-11-29-exposicao-adeus-de-adr
+ iano-paes
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2026-11-29-vernissage-da-exposicao-adeus-de-adriano-paes@nos.dourado
+ s.social
+DTSTAMP:19700101T000000Z
+DTSTART:20261130T000000Z
+DTEND:20261130T010000Z
+SUMMARY:Vernissage da exposição ADEUS\, de Adriano Paes
+LOCATION:Casulo – Rua Reinaldo Bianchi\, 398\, Parque Alvorada\, Dourados
+ /MS
+DESCRIPTION:Organização: Casulo\nTipo: Exposição\n\nAbertura da exposi
+ ção ADEUS\, de Adriano Paes\, com DJ set de Katharina: pinturas e gravur
+ as feitas com técnicas que buscaram prolongar a vida útil de materiais d
+ escartáveis\, como as caixas tetra pak\, a partir da crise climática e d
+ e seus impactos sobre a sociedade. Entrada gratuita. É a última atividad
+ e do Circuito Invente\, do Projeto Adeus\, com produção da Rococoth\, co
+ ntemplado pelo FIP 2024 (Prefeitura de Dourados e SEMC).\n\nFonte: https:/
+ /www.instagram.com/p/DgOB8ebt5Uf/\n\nNa agenda do NOS Dourados: https://no
+ s.dourados.social/agenda#ev-2026-11-29-vernissage-da-exposicao-adeus-de-ad
+ riano-paes
+URL:https://nos.dourados.social/agenda#ev-2026-11-29-vernissage-da-exposica
+ o-adeus-de-adriano-paes
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2026-11-30-rodantes-pela-rota-bioceanica-circo-le-chapeau-em-nioaque
+ @nos.dourados.social
+DTSTAMP:19700101T000000Z
+DTSTART:20261130T170000Z
+DTEND:20261130T180000Z
+SUMMARY:Rodantes pela Rota Bioceânica: Circo Le Chapeau em Nioaque
+LOCATION:Centro Comunitário Cornélio Lisboa\, Aldeia Brejão\, Nioaque
+DESCRIPTION:Organização: Circo Le Chapeau\nTipo: Espetáculo\n\nPrimeira 
+ parada da circulação “Rodantes pela Rota Bioceânica”\, do Circo Le 
+ Chapeau\, companhia circense de Dourados que leva três apresentações e 
+ uma oficina a Nioaque\, Jardim e Porto Murtinho. Entrada gratuita. Com o a
+ poio da Prefeitura de Nioaque e do Circo das Artes – Céu de Lona\; proj
+ eto contemplado pela Política Nacional Aldir Blanc (PNAB)\, no Edital Cir
+ co nº 024/2025 da Fundação de Cultura e do Governo de Mato Grosso do Su
+ l.\n\nFonte: https://www.instagram.com/p/DgOJaC-s4Ik/\n\nNa agenda do NOS 
+ Dourados: https://nos.dourados.social/agenda#ev-2026-11-30-rodantes-pela-r
+ ota-bioceanica-circo-le-chapeau-em-nioaque
+URL:https://nos.dourados.social/agenda#ev-2026-11-30-rodantes-pela-rota-bio
+ ceanica-circo-le-chapeau-em-nioaque
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2026-12-01-oficina-reciclacirco-do-circo-le-chapeau-em-jardim@nos.do
+ urados.social
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261205
+SUMMARY:Oficina “ReciclaCirco” do Circo Le Chapeau em Jardim
+LOCATION:Sede da ONG Arte Viva\, Jardim
+DESCRIPTION:Organização: Circo Le Chapeau\nTipo: Oficina\n\nOficina de ci
+ rco da circulação “Rodantes pela Rota Bioceânica”\, do Circo Le Cha
+ peau\, companhia circense de Dourados: criar materiais circenses a partir 
+ de materiais recicláveis e trabalhar técnicas de acrobacias coletivas e 
+ malabarismo\, na sede da ONG Arte Viva\, parceira do circo em Jardim. A va
+ ga se garante pelo formulário da bio do Circo Le Chapeau\; dúvidas por m
+ ensagem ou pelo WhatsApp. Projeto contemplado pela PNAB\, por meio da Fund
+ ação de Cultura e do Governo de Mato Grosso do Sul.\n\nContato: (67) 991
+ 76-6804 (WhatsApp)\nFonte: https://www.instagram.com/p/DgI8Vr5sowN/\n\nNa 
+ agenda do NOS Dourados: https://nos.dourados.social/agenda#ev-2026-12-01-o
+ ficina-reciclacirco-do-circo-le-chapeau-em-jardim
+URL:https://nos.dourados.social/agenda#ev-2026-12-01-oficina-reciclacirco-d
+ o-circo-le-chapeau-em-jardim
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2026-12-01-assembleia-do-simted-representantes-do-fundeb-e-delegados
+ -a-@nos.dourados.social
+DTSTAMP:19700101T000000Z
+DTSTART:20261201T190000Z
+DTEND:20261201T200000Z
+SUMMARY:Assembleia do SIMTED: representantes do FUNDEB e delegados à FETEM
+ S
+LOCATION:SIMTED – Rua Maria da Glória\, 670\, Vila Industrial\, Dourados
+ /MS
+DESCRIPTION:Organização: SIMTED (Sindicato Municipal dos Trabalhadores e 
+ Trabalhadoras em Educação de Dourados)\nTipo: Assembleia\n\nAssembleia d
+ o SIMTED convocada para a rede municipal e a rede estadual\, do magistéri
+ o e do administrativo. Na pauta: a escolha dos representantes do FUNDEB\, 
+ titular e suplente\, nos segmentos Magistério\, Administrativo\, Educaç
+ ão Indígena e Educação do Campo\; a escolha de delegados e delegadas p
+ ara a assembleia da FETEMS de 04/12\; a prestação de contas\; e informes
+ . Primeira chamada às 15h\, segunda às 15h30.\n\nFonte: https://www.inst
+ agram.com/p/DgQLANnJ33T/\n\nNa agenda do NOS Dourados: https://nos.dourado
+ s.social/agenda#ev-2026-12-01-assembleia-do-simted-representantes-do-funde
+ b-e-delegados-a-
+URL:https://nos.dourados.social/agenda#ev-2026-12-01-assembleia-do-simted-r
+ epresentantes-do-fundeb-e-delegados-a-
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
@@ -1563,6 +1747,31 @@ DESCRIPTION:Organizações: Instituto Cultural Malungo\, Projeto Gingar par
  social/agenda#ev-2026-12-04-6-festival-nacional-malungo-capoeira
 URL:https://nos.dourados.social/agenda#ev-2026-12-04-6-festival-nacional-ma
  lungo-capoeira
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-2026-12-05-exposicao-metamorfose-do-projeto-casulos-criativos-arte-e
+ -ne@nos.dourados.social
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Exposição “Metamorfose”\, do projeto Casulos Criativos – Ar
+ te e Neurodivergência
+DESCRIPTION:Organização: Casulos Criativos\nTipo: Cultura\nHorário a con
+ firmar\n\nExposição que reúne as poéticas\, experiências e processos 
+ criativos desenvolvidos ao longo do projeto Casulos Criativos – Arte e N
+ eurodivergência\, que pergunta como tornar os espaços artísticos e cult
+ urais mais acessíveis\, acolhedores e plurais para as pessoas neurodiverg
+ entes\, que também produzem arte. Projeto contemplado pelo Fundo de Inves
+ timento à Produção Artística e Cultural de Dourados (FIP)\, da Prefeit
+ ura e da SEMC\, com apoio do Conselho Municipal de Política Cultural. Hor
+ ário e local ainda não divulgados.\n\nFonte: https://www.instagram.com/p
+ /DgU5rNukT8Q/\n\nNa agenda do NOS Dourados: https://nos.dourados.social/ag
+ enda#ev-2026-12-05-exposicao-metamorfose-do-projeto-casulos-criativos-arte
+ -e-ne
+URL:https://nos.dourados.social/agenda#ev-2026-12-05-exposicao-metamorfose-
+ do-projeto-casulos-criativos-arte-e-ne
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1615,24 +1824,27 @@ DESCRIPTION:Organizações: House of Bombshell\, Ballroom Dourados\nTipo: F
  esta\n\nKiki Ball de Natal da House of Bombshell\, a primeira da House: um
  a noite de competição\, expressão e celebração da cultura Ballroom\, 
  com categorias\, performances\, looks e júri\, aberta à comunidade Ballr
- oom e a quem quer conhecer essa cultura. Na bancada\, Mother Bárbara Bomb
- shell\, a primeira jurada anunciada. São dez categorias: New Face (só pa
- ra residentes de Dourados)\, Face OTA\, New Realness (Femme Queen & Transm
- an)\, New Runway\, New Body\, Best Look\, Lipsync Performance (a trilha de
-  até 2 minutos vai pelo WhatsApp até 04/12)\, 10s Commentator\, New Vogu
- e Performance e Vogue Performance OTA. Encerra o circuito natalino da Hous
- e\, com oficinas e arrecadação de alimentos para pessoas em situação d
- e vulnerabilidade da comunidade Ballroom e de brinquedos para crianças\; 
- na noite também se recebem doações. Entrada colaborativa\, antecipada o
- u no dia: os valores sugeridos são R$ 10 para pessoas trans e R$ 15 para 
- pessoas cis\, para quem puder contribuir\, e quem não puder também entra
-  (“a festa também é sua”). Na compra antecipada\, o comprovante do P
- ix e o nome completo vão pelo WhatsApp (67) 99323-6397\, da Mother Bionda
- . Pessoas trans podem entrar de graça pela Lista Trans FREE\, com o formu
- lário da House (o prazo muda de um post para outro: confirme com a House)
- .\n\nContato: (67) 99323-6397\nFonte: https://www.instagram.com/p/Df8Tu54D
- 0x2/\n\nNa agenda do NOS Dourados: https://nos.dourados.social/agenda#ev-2
- 026-12-05-grande-natal-das-bombshells
+ oom e a quem quer conhecer essa cultura. Na bancada\, as juradas Mother B
+ árbara Bombshell\, Princess Kiara De Lá\, Condessa Afrodite Fetake Hands
+  Up MS\, Founder Mother Kiunna S’kill e Founder Mother Luara Quimera\; n
+ o microfone\, Ruas S’kill (chanter) e Diáspora Hands Up MS (commentator
+ ). São dez categorias: New Face (só para residentes de Dourados)\, Face 
+ OTA\, New Realness (Femme Queen & Transman)\, New Runway\, New Body\, Best
+  Look\, Lipsync Performance (a trilha de até 2 minutos vai pelo WhatsApp 
+ até 04/12)\, 10s Commentator\, New Vogue Performance e Vogue Performance 
+ OTA. Encerra o circuito natalino da House\, com oficinas e arrecadação d
+ e alimentos para pessoas em situação de vulnerabilidade da comunidade Ba
+ llroom e de brinquedos para crianças\; na noite também se recebem doaç
+ ões. Entrada colaborativa\, antecipada ou no dia: os valores sugeridos s
+ ão R$ 10 para pessoas trans e R$ 15 para pessoas cis\, para quem puder co
+ ntribuir\, e quem não puder também entra (“a festa também é sua”).
+  Na compra antecipada\, o comprovante do Pix e o nome completo vão pelo W
+ hatsApp (67) 99323-6397\, da Mother Bionda. Pessoas trans podem entrar de 
+ graça pela Lista Trans FREE\, com o formulário da House (o prazo muda de
+  um post para outro: confirme com a House).\n\nContato: (67) 99323-6397\nF
+ onte: https://www.instagram.com/p/Df8Tu54D0x2/\n\nNa agenda do NOS Dourado
+ s: https://nos.dourados.social/agenda#ev-2026-12-05-grande-natal-das-bombs
+ hells
 URL:https://nos.dourados.social/agenda#ev-2026-12-05-grande-natal-das-bombs
  hells
 STATUS:CONFIRMED
@@ -1646,17 +1858,18 @@ DTSTART:20261211T180000Z
 DTEND:20261211T190000Z
 SUMMARY:Cerimônia de concessão dos títulos de Doutora Honoris Causa e Pr
  ofessora Emérita
-LOCATION:UEMS Dourados – Auditório Central
+LOCATION:UEMS Dourados – Auditório Central da Cidade Universitária
 DESCRIPTION:Organização: UEMS (Universidade Estadual de Mato Grosso do Su
  l)\nTipo: Cerimônia\n\nA UEMS concede o título de Doutora Honoris Causa 
- a Genoveva Roberto\, liderança indígena e mestre ceramista do povo Kinik
- inau\, guardiã da tradição ceramista do seu povo\, e o de Professora Em
- érita\, em homenagem póstuma\, a Leocádia Aglaé Petry Leme\, ex-reitor
- a da UEMS e ex-secretária estadual de Educação. Aberta ao público\, co
- m transmissão pelo canal da UEMS no YouTube.\n\nLink: https://www.youtube
- .com/@uemsoficial\nFonte: https://www.instagram.com/uemsoficial/p/Df2FG-xm
- 13X/\n\nNa agenda do NOS Dourados: https://nos.dourados.social/agenda#ev-2
- 026-12-11-cerimonia-de-concessao-dos-titulos-de-doutora-honoris-causa-
+ a Genoveva Roberto\, liderança indígena da Aldeia Mãe Terra\, em Mirand
+ a\, e mestra ceramista do povo Kinikinau há mais de 60 anos\, e o de Prof
+ essora Emérita\, em homenagem póstuma\, a Leocádia Aglaé Petry Leme\, 
+ primeira reitora eleita da UEMS (1994 a 2003) e ex-secretária estadual de
+  Educação. Aberta ao público\, com transmissão pelo canal da UEMS no Y
+ ouTube.\n\nLink: https://www.youtube.com/@uemsoficial\nFonte: https://www.
+ instagram.com/uemsoficial/p/Df2FG-xm13X/\n\nNa agenda do NOS Dourados: htt
+ ps://nos.dourados.social/agenda#ev-2026-12-11-cerimonia-de-concessao-dos-t
+ itulos-de-doutora-honoris-causa-
 URL:https://nos.dourados.social/agenda#ev-2026-12-11-cerimonia-de-concessao
  -dos-titulos-de-doutora-honoris-causa-
 STATUS:CONFIRMED
