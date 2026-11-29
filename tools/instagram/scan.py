@@ -256,9 +256,11 @@ POST_JS = r"""() => {
   // of each, the cover for a video slide. The same data names the owner and carries the event
   // reminder ("upcoming_event") a post may have. The page holds the post more than once, a full copy and cut-down
   // ones without the collaborators (seen on 2026-11-23): the slides come from a carousel's copy, else from the fullest
-  // one, and the collaborators from every copy.
+  // one, and the collaborators from every copy. So do the time the post was published (taken_at) and its tagged place:
+  // the first <time> of the page can be a comment's, and the place's link can come after the links the reader looks
+  // at (on 2026-11-29, 5 of 22 posts got a time hours off, and 8 lost their place).
   const code = location.pathname.split('/').filter(Boolean).pop();
-  let data = null;
+  let data = null, takenAt = 0, place = '';
   const coauthors = new Set();
   const size = (o) => (o ? Object.keys(o).length : 0);
   const walk = (o, depth) => {
@@ -266,6 +268,8 @@ POST_JS = r"""() => {
     if (Array.isArray(o)) { for (const x of o) walk(x, depth + 1); return; }
     if (o.code === code) {
       for (const u of o.coauthor_producers || []) if (u?.username) coauthors.add(u.username);
+      if (o.taken_at && !takenAt) takenAt = o.taken_at;
+      if (o.location?.name && !place) place = o.location.name;
       if ((o.carousel_media || o.image_versions2) && !(data && data.carousel_media)
           && (o.carousel_media || size(o) > size(data))) data = o;
     }
@@ -280,7 +284,8 @@ POST_JS = r"""() => {
   const slides = !data ? [] : (data.carousel_media?.length ? data.carousel_media : [data])
     .map((m) => ({ src: best(m), video: m.media_type === 2 }));
   const ev = data?.upcoming_event;
-  return JSON.stringify({ when, og: meta('og:description'), links, img: img?.src || (video ? meta('og:image') : ''),
+  return JSON.stringify({ when: takenAt ? new Date(takenAt * 1000).toISOString() : when, og: meta('og:description'),
+    links, place, img: img?.src || (video ? meta('og:image') : ''),
     alt: img?.alt || '', video, slides, owner: data?.user?.username || '',
     coauthors: [...coauthors],
     event: ev ? { title: ev.title || '', start: ev.start_time || 0, end: ev.end_time || 0 } : null });
@@ -309,6 +314,7 @@ def parse_post(url, raw):
         authors.append(m.group(1))
     if raw.get('owner'):
         authors = list(dict.fromkeys([*raw.get('coauthors', []), raw['owner']]))
+    location = raw.get('place') or location  # the post's own data, when the page has it
     when = None
     if raw['when']:
         when = dt.datetime.fromisoformat(raw['when'].replace('Z', '+00:00')).astimezone(TZ)
