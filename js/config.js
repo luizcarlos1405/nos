@@ -146,6 +146,9 @@ export const ORG_NAMES = {
   'FUNED': 'Fundação de Esportes de Dourados',
   'FCMS': 'Fundação de Cultura de Mato Grosso do Sul',
   'Funarte': 'Fundação Nacional de Artes',
+  'Fundesporte': 'Fundação de Desporto e Lazer de Mato Grosso do Sul',
+  'Casulo': 'Casulo – Espaço de Cultura e Arte',
+  'Casulos Criativos': 'Casulos Criativos – Arte e Neurodivergência',
 };
 
 // Sector colours: each suggested "Setor" of the spreadsheet (the nine groups of the
