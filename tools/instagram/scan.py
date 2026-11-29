@@ -31,6 +31,7 @@ imports. Instagram's markup lives in the *_JS strings: probe a live page before 
 """
 
 import argparse
+import concurrent.futures
 import contextlib
 import datetime as dt
 import json
@@ -41,6 +42,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -62,6 +64,7 @@ PAUSE = (3, 9)    # seconds between page loads, drawn anew each time (pause): a 
 LOAD_WAIT = 4     # the least a page gets to render after goto; the wait is drawn from here to PAUSE's top
 LATE_POST_DAYS = 30  # how long after its code's date a post can appear (see coded_time)
 OCR_LANG = 'por'  # tesseract language data for the text in images (`tesseract --list-langs`)
+IMAGE_WORKERS = 3  # images saved and read at once, off the browsing (Images)
 LOGIN_WAIT_MINUTES = 15
 UNREADABLE_IN_A_ROW = 3  # stops the run: Instagram is probably limiting the session
 DEFAULTS = {'maxPostsPerPage': 50, 'newPageDays': 30}
@@ -325,13 +328,14 @@ def parse_post(url, raw):
             'owner': raw.get('owner', ''), 'event': raw.get('event')}
 
 
-def fetch_posts(info, since=None, max_posts=30, seen=(), last_post=None):
+def fetch_posts(info, since=None, max_posts=30, seen=(), last_post=None, on_post=None):
     """The posts of a profile from `since` on, opening only what may be new. Everything under `last_post` (the
     code of the newest post the last scan saw) is old, as is a tile from before `since` (by its code, coded_day)
     and one in `seen` (codes earlier scans read): they stay closed. The one exception is the first older tile
     under the new ones when `last_post` isn't there, opened once, because a post prepared ahead has an older code
     than its date. The scan ends at it. An older tile above a new one is pinned or late, so it doesn't end the
-    scan, which also keeps a pinned post whose icon wasn't recognized from ending it."""
+    scan, which also keeps a pinned post whose icon wasn't recognized from ending it. `on_post(post)` is called on
+    each post as soon as it is read (the scan starts its images there, Images.add)."""
     posts = []
     info['older'] = None  # newest post from before `since`: dates the profile when nothing is new
     links, pinned = info['links'][:max_posts], set(info.get('pinned', []))
@@ -361,6 +365,8 @@ def fetch_posts(info, since=None, max_posts=30, seen=(), last_post=None):
             continue
         goto(url)
         post = parse_post(url, evaluate(POST_JS))
+        if on_post and not (since and post['when'] and post['when'].date() < since):
+            on_post(post)
         pause()
         if since and post['when'] and post['when'].date() < since:
             if ends_scan:
@@ -385,18 +391,30 @@ def download(src, dest):
 OCR_PASSES = (('3', r'\w{2}'), ('11', r'[^\W\d_]{4}|\d{1,2}\s*(?:[/:h]|horas?\b)'))
 
 
-def ocr(path, known=''):
-    """Lines tesseract reads in an image, one list per pass, without repeats or lines already in
-    `known` (the caption)."""
-    words = lambda text: ' ' + re.sub(r'\W+', ' ', text.lower()).strip() + ' '
-    seen, passes = [words(known)], []
-    for psm, wanted in OCR_PASSES:
+def ocr_raw(path):
+    """What tesseract reads in an image, one text per pass of OCR_PASSES: the slow part of ocr."""
+    texts = []
+    for psm, _ in OCR_PASSES:
         try:
             res = subprocess.run(['tesseract', str(path), '-', '-l', OCR_LANG, '--psm', psm],
                                  capture_output=True, encoding='utf-8', errors='replace', timeout=120)
-            text = res.stdout
+            texts.append(res.stdout)
         except subprocess.TimeoutExpired:
-            text = ''
+            texts.append('')
+    return texts
+
+
+def ocr(path, known=''):
+    """Lines tesseract reads in an image, one list per pass, without repeats or lines already in
+    `known` (the caption)."""
+    return ocr_lines(ocr_raw(path), known)
+
+
+def ocr_lines(texts, known=''):
+    """The lines worth keeping of each pass's text (ocr_raw): without repeats or lines already in `known`."""
+    words = lambda text: ' ' + re.sub(r'\W+', ' ', text.lower()).strip() + ' '
+    seen, passes = [words(known)], []
+    for (_, wanted), text in zip(OCR_PASSES, texts):
         lines = []
         for line in map(str.strip, text.splitlines()):
             key = words(line)
@@ -436,10 +454,54 @@ def shown(path):
     return path.resolve().relative_to(SHOW_FROM) if path.resolve().is_relative_to(SHOW_FROM) else path
 
 
+class Images:
+    """Saves the posts' images and reads their text (ocr_raw) in worker threads, so the browser goes on reading
+    while tesseract works, and each slide only once in a run: a collab shows on the page of every coauthor in the list.
+    A post's images are named after its owner (<owner>-<code>-<slide>.jpg). add() starts a post's slides as soon as the
+    post is read; posts_md(images=Images) then waits only for those still being read."""
+
+    def __init__(self, folder, read_text, workers=IMAGE_WORKERS):
+        self.folder, self.read_text = pathlib.Path(folder), read_text
+        self.pool = concurrent.futures.ThreadPoolExecutor(workers, thread_name_prefix='imagens')
+        self.jobs, self.lock = {}, threading.Lock()
+
+    def path(self, post, num):
+        owner = post.get('owner') or (post['authors'][-1] if post.get('authors') else 'post')
+        slug = re.sub(r'\W+', '', post_code(post['url'])) + (f'-{num}' if num > 1 else '')
+        return self.folder / f'{owner}-{slug}.jpg'
+
+    def job(self, post, num, slide):
+        key = (post_code(post['url']), num)
+        with self.lock:
+            if key not in self.jobs:
+                self.jobs[key] = self.pool.submit(self.fetch, slide['src'], self.path(post, num))
+            return self.jobs[key]
+
+    def fetch(self, src, dest):
+        try:
+            download(src, dest)
+        except Exception as err:  # noqa: BLE001 — a failed image must not stop the dump
+            return dest, err, []
+        return dest, None, (ocr_raw(dest) if self.read_text else [])
+
+    def add(self, post, all_slides=True, all_images=True):
+        """Starts saving and reading the post's slides (chosen_slides) that aren't on their way yet."""
+        for num, slide in chosen_slides(post, all_slides, all_images):
+            self.job(post, num, slide)
+
+    def get(self, post, num, slide):
+        """(path, error or None, OCR texts) of a slide, once it is saved and read."""
+        return self.job(post, num, slide).result()
+
+    def close(self):
+        self.pool.shutdown(wait=False, cancel_futures=True)
+
+
 def posts_md(handle, posts, images=None, all_images=False, read_text=True, all_slides=False):
     """Markdown of the posts. With an images folder it saves the image of every image post (the first
     slide of a carousel, or every slide with all_slides; the cover of a reel only without a caption, or
-    with all_images) and, with read_text, the text read in it."""
+    with all_images) and, with read_text, the text read in it. With an Images in place of the folder, the images
+    were saved and read off the browsing, once per post (the scan's way)."""
     out = []
     for post in posts:
         when = post['when'].strftime('%d/%m/%Y %H:%M') if post['when'] else 'data desconhecida'
@@ -459,18 +521,25 @@ def posts_md(handle, posts, images=None, all_images=False, read_text=True, all_s
         texts, known = [], post['caption']  # (label, OCR lines per pass) of each image read
         for num, slide in chosen_slides(post, all_slides, all_images) if images else []:
             label = f' {num}/{count}' if count > 1 else ''
-            slug = re.sub(r'\W+', '', post['url'].rstrip('/').split('/')[-1]) + (f'-{num}' if num > 1 else '')
-            dest = pathlib.Path(images) / f'{handle}-{slug}.jpg'
-            try:
-                download(slide['src'], dest)
-                out.append(f'- **Imagem{label}:** {shown(dest)}')
-            except Exception as err:  # noqa: BLE001 — a failed image must not stop the dump
-                out.append(f'- **Imagem{label}:** falhou ({err})')
+            if isinstance(images, Images):
+                dest, err, raw = images.get(post, num, slide)
             else:
-                if read_text:  # a slide's lines already read in the caption or an earlier slide are left out
-                    passes = ocr(dest, known)
-                    known += '\n' + '\n'.join(line for lines in passes for line in lines)
-                    texts.append((label, passes))
+                slug = re.sub(r'\W+', '', post['url'].rstrip('/').split('/')[-1]) + (f'-{num}' if num > 1 else '')
+                dest, err, raw = pathlib.Path(images) / f'{handle}-{slug}.jpg', None, []
+                try:
+                    download(slide['src'], dest)
+                except Exception as error:  # noqa: BLE001 — a failed image must not stop the dump
+                    err = error
+                else:
+                    raw = ocr_raw(dest) if read_text else []
+            if err:
+                out.append(f'- **Imagem{label}:** falhou ({err})')
+                continue
+            out.append(f'- **Imagem{label}:** {shown(dest)}')
+            if read_text:  # a slide's lines already read in the caption or an earlier slide are left out
+                passes = ocr_lines(raw, known)
+                known += '\n' + '\n'.join(line for lines in passes for line in lines)
+                texts.append((label, passes))
         if post['alt'] and post['alt'] != post['caption'] and not post['alt'].startswith('Foto do perfil'):
             out.append(f"- **Texto alternativo da imagem:** {post['alt']}")
         earlier = False
@@ -685,9 +754,10 @@ def follows_page(info):
     return None
 
 
-def read_page(page, settings, run, read_text):
-    """Reads one page through its profile and writes its dump. Returns what the summary needs; `readable` tells
-    whether the page's posts could be seen, the only case in which its lastScan may move."""
+def read_page(page, settings, run, read_text, images):
+    """Reads one page through its profile and writes its dump, with its images saved and read by `images` (Images).
+    Returns what the summary needs; `readable` tells whether the page's posts could be seen, the only case in which its
+    lastScan may move."""
     handle = page['handle']
     started = dt.datetime.now(TZ)
     last_scan = last_scan_of(page)
@@ -695,12 +765,13 @@ def read_page(page, settings, run, read_text):
     limit = settings['maxPostsPerPage']
     info = profile(handle, limit, since, page.get('lastPost'))
     readable = bool(info['links']) and not info['privado'] and not info['missing']
-    posts = fetch_posts(info, since, limit, last_post=page.get('lastPost')) if readable else []
-    if last_scan:
-        posts = [p for p in posts if not p['when'] or p['when'] >= last_scan]
+    new = lambda p: not last_scan or not p['when'] or p['when'] >= last_scan
+    posts = fetch_posts(info, since, limit, last_post=page.get('lastPost'),
+                        on_post=lambda p: images.add(p) if new(p) else None) if readable else []
+    posts = [p for p in posts if new(p)]
     since_text = f'{since:%d/%m/%Y}'
     dump = (profile_md(info) + f'## Posts desde {since_text} ({len(posts)})\n\n' + older_md(info, since_text)
-            + posts_md(handle, posts, run / 'img', all_images=True, read_text=read_text, all_slides=True))
+            + posts_md(handle, posts, images, all_images=True, read_text=read_text, all_slides=True))
     (run / f'{handle}.md').write_text(dump, encoding='utf-8')
     note = ('perfil privado' if info['privado'] else 'não encontrado' if info['missing'] else 'nenhum post visível' if not readable
             else f'limite de {limit} posts atingido: pode faltar algum' if len(posts) >= limit else '')
@@ -836,11 +907,11 @@ def feed_note(posts, cutoff, read_at, reached, lost, left):
     return text
 
 
-def feed_md(handle, posts, since_text, run, read_text):
+def feed_md(handle, posts, since_text, read_text, images):
     """A page's dump when its posts came from the feed: no profile, only the new posts."""
     return (f'# @{handle}\n\nhttps://www.instagram.com/{handle}/\n\nLido pelo feed Seguindo (o perfil não foi aberto).\n\n'
             f'## Posts desde {since_text} ({len(posts)})\n\n'
-            + posts_md(handle, posts, run / 'img', all_images=True, read_text=read_text, all_slides=True))
+            + posts_md(handle, posts, images, all_images=True, read_text=read_text, all_slides=True))
 
 
 def feed_list_md(items, went, authors_of, tracked, last, read_at, cutoff):
@@ -863,7 +934,7 @@ def feed_list_md(items, went, authors_of, tracked, last, read_at, cutoff):
     return '\n'.join(lines) + '\n'
 
 
-def read_through_feed(pages, settings, run, read_text, config, done, intro, summary):
+def read_through_feed(pages, settings, run, read_text, images, config, done, intro, summary):
     """The feed's part of a run (scan_feed). Returns the reason the reading stopped early, or ''."""
     limit = settings['maxPostsPerPage']
     tracked = {p['handle'].lower() for p in config['pages']}
@@ -876,7 +947,7 @@ def read_through_feed(pages, settings, run, read_text, config, done, intro, summ
     why = {p['handle']: 'pelo perfil (primeira leitura)' for p in pages if not last_scan_of(p)}
     by_profile = [p for p in pages if not last_scan_of(p)]
     if not by_feed:
-        return read_profiles(by_profile, settings, run, read_text, config, done, summary, len(pages), why=why)
+        return read_profiles(by_profile, settings, run, read_text, images, config, done, summary, len(pages), why=why)
     cutoff = min(map(last_scan_of, by_feed))
     pause()
     print(f'Feed Seguindo, de agora até {cutoff:%d/%m/%Y %H:%M}: ', end='', flush=True)
@@ -893,6 +964,7 @@ def read_through_feed(pages, settings, run, read_text, config, done, intro, summ
         if item['url'] not in opened:
             logged_in(lambda: goto(item['url']))
             opened[item['url']] = parse_post(item['url'], evaluate(POST_JS))
+            images.add(opened[item['url']])  # saved and read while the browser goes on
             pause()
         return opened[item['url']]
 
@@ -931,7 +1003,7 @@ def read_through_feed(pages, settings, run, read_text, config, done, intro, summ
         file = ''
         if posts:
             file = f'{handle}.md'
-            (run / file).write_text(feed_md(handle, posts, since_text, run, read_text), encoding='utf-8')
+            (run / file).write_text(feed_md(handle, posts, since_text, read_text, images), encoding='utf-8')
             page['lastPost'] = post_code(max((p['url'] for p in posts), key=coded_time))
         page['lastScan'] = read_at.isoformat(timespec='seconds')
         save_config(config)
@@ -948,12 +1020,12 @@ def read_through_feed(pages, settings, run, read_text, config, done, intro, summ
         if page not in vouched:
             why[page['handle']] = 'pelo perfil (o feed não chegou até a última varredura dela)'
     rest = [p for p in by_feed if p not in vouched] + by_profile
-    return read_profiles(rest, settings, run, read_text, config, done, summary, len(pages), len(done) + 1, why)
+    return read_profiles(rest, settings, run, read_text, images, config, done, summary, len(pages), len(done) + 1, why)
 
 # --- the scan --------------------------------------------------------------------------------
 
 
-def read_profiles(pages, settings, run, read_text, config, done, summary, total, first=1, why=None):
+def read_profiles(pages, settings, run, read_text, images, config, done, summary, total, first=1, why=None):
     """Reads pages through their profiles (read_page), adding each to `done`, and its lastScan and lastPost to
     pages.json, as soon as it is read. `summary()` rewrites the dump's README, `total` is the run's number of pages
     and `why` ({handle: text}) starts a page's note. Returns the reason the reading stopped early, or ''."""
@@ -961,7 +1033,7 @@ def read_profiles(pages, settings, run, read_text, config, done, summary, total,
     for number, page in enumerate(pages, first):
         print(f"[{number}/{total}] @{page['handle']}: ", end='', flush=True)
         try:
-            result = logged_in(lambda: read_page(page, settings, run, read_text))
+            result = logged_in(lambda: read_page(page, settings, run, read_text, images))
         except BrowserGone:
             if not browser_is_open():
                 raise
@@ -990,14 +1062,16 @@ def read_profiles(pages, settings, run, read_text, config, done, summary, total,
 
 
 def run_scan(pages, read):
-    """Opens the browser and a new dump folder, waits for the login, and calls read(run, read_text, done, intro,
-    summary), which reads the pages into `done` (and `intro`, lines for the top of the README) and returns the reason it
-    stopped early, or ''. Deals with the ways a run ends (another account, a warning, the browser gone, Ctrl+C)."""
+    """Opens the browser and a new dump folder, waits for the login, and calls read(run, read_text, images, done,
+    intro, summary), which reads the pages into `done` (and `intro`, lines for the top of the README), with their images
+    saved and read by `images` (Images), and returns the reason it stopped early, or ''. Deals with the ways a run ends
+    (another account, a warning, the browser gone, Ctrl+C)."""
     started = dt.datetime.now(TZ)
     read_text = ocr_ready()
     opened_here = open_browser()
     run = DUMPS / started.strftime('%Y-%m-%d-%H%M')
     (run / 'img').mkdir(parents=True, exist_ok=True)
+    images = Images(run / 'img', read_text)
     done, intro, state = [], [], {'stopped': ''}
 
     def summary():
@@ -1006,7 +1080,7 @@ def run_scan(pages, read):
     close_at_end = opened_here
     try:
         wait_for_login()
-        state['stopped'] = read(run, read_text, done, intro, summary)
+        state['stopped'] = read(run, read_text, images, done, intro, summary)
     except WrongAccount as err:
         state['stopped'], close_at_end = str(err), False  # the window stays open, so the person can log in to the scan's account
     except Warned as err:
@@ -1016,6 +1090,7 @@ def run_scan(pages, read):
     except KeyboardInterrupt:
         state['stopped'] = 'interrompida à mão.'
     finally:
+        images.close()
         summary()
         if close_at_end:
             pw('close')
@@ -1031,8 +1106,8 @@ def run_scan(pages, read):
 def scan_pages(config, settings, pages):
     """Reads the pages through their profiles into a new dump folder, writing each page's lastScan and lastPost to
     pages.json as it goes."""
-    run_scan(pages, lambda run, read_text, done, intro, summary:
-             read_profiles(pages, settings, run, read_text, config, done, summary, len(pages)))
+    run_scan(pages, lambda run, read_text, images, done, intro, summary:
+             read_profiles(pages, settings, run, read_text, images, config, done, summary, len(pages)))
 
 
 def scan_feed(config, settings, pages):
@@ -1040,8 +1115,8 @@ def scan_feed(config, settings, pages):
     oldest lastScan, then the posts that are new for one of the pages, opened once each, page by page, writing each
     page's lastScan and lastPost to pages.json as it goes. A page the feed can't vouch for (one without a lastScan yet,
     or one whose lastScan is older than where the feed's reading ended) is read through its profile."""
-    run_scan(pages, lambda run, read_text, done, intro, summary:
-             read_through_feed(pages, settings, run, read_text, config, done, intro, summary))
+    run_scan(pages, lambda run, read_text, images, done, intro, summary:
+             read_through_feed(pages, settings, run, read_text, images, config, done, intro, summary))
 
 
 def main():
