@@ -6,7 +6,7 @@ O site tem cinco páginas, cada uma um arquivo HTML e uma aba da barra:
 
 - **Início** (`index.html`): o bom-dia (ou boa-tarde, boa-noite) sob o céu desta hora, a próxima atividade pousada na faixa, pronta para mandar no WhatsApp, e uma porta para cada página.
 - **Agenda** (`agenda.html`): as atividades das organizações, em lista de dias ou no mês. Até 26/10/2026 era o `index.html`; até 27/10/2026 se chamava Calendário e ficava em `calendario.html`, endereço que agora leva para a agenda, em `/agenda` (assim os links já compartilhados continuam funcionando).
-- **Notícias** (`noticias.html`): o que as organizações estão vivendo (conquistas, perdas, alertas e informes, também os de serviço público), escolhido pela equipe nos posts delas, com o link de cada post.
+- **Notícias** (`noticias.html`): o que as organizações estão vivendo (conquistas, perdas, alertas e informes; dos órgãos públicos, só o que é vital), escolhido pela equipe nos posts delas, com o link de cada post.
 - **Editais** (`editais.html`): editais, prêmios e chamadas com dinheiro para cultura, esporte e lazer, do prazo mais curto ao mais longo, com o essencial de cada um (o prazo, o valor, quem pode) e os links oficiais, prontos para mandar no WhatsApp. Tem aba própria desde 22/11/2026, no lugar do Comércio (de 18 a 22/11 ficou dentro da aba Notícias).
 - **Mapa** (`mapa.html`): o mapa da cidade com os lugares da cultura e dos movimentos, por camadas que se acendem e apagam (capoeira, batalhas de rima, feiras, espaços culturais, sindicatos, universidades e poder público), cada lugar com seus horários, contatos, o caminho até lá e a mensagem pronta para o WhatsApp. A camada da capoeira é o Mapa da Capoeira do COMAFRO Dourados.
 
@@ -24,6 +24,18 @@ Cada atividade mostra quem organiza, onde e quando, e de onde veio a informaçã
 E cada pessoa pode **salvar na própria agenda** (o círculo de agenda em cada cartão, ou "Salvar na minha agenda" no painel): o Google Agenda já preenchido no Android e no computador, a tela de "adicionar ao Calendário" no iPhone, o Outlook ou um arquivo .ics. **"Salvar tudo na agenda"** assina a agenda inteira (o arquivo `agenda.ics`, publicado junto com o site): ela aparece como "NOS Dourados" na agenda da pessoa e se atualiza sozinha, sem repetir atividades. No iPhone e no Mac é um toque; no Google Agenda só dá pelo computador (regra do Google), então no Android o site manda o link para o WhatsApp da própria pessoa abrir no computador.
 
 Sem build, sem dependências para instalar: HTML, CSS e JavaScript puro. Nasceu de uma cópia do [Calendário de Luta](https://github.com/luizcarlos1405/calendario).
+
+## O que entra na agenda e nas notícias
+
+O foco do NOS são os movimentos sociais e a luta popular de Dourados (decisão de 02/12/2026):
+
+- **A agenda é só de Dourados.** Entra só o que acontece no município de Dourados. Uma atividade em outra cidade fica de fora, mesmo quando é de uma organização de Dourados (uma caravana, um congresso, uma turnê); uma atividade online de uma organização de Dourados entra.
+- **Dos órgãos públicos, só o vital.** Da Prefeitura (com as suas secretarias, fundações e coordenadorias), da Câmara, dos governos do estado e federal, dos conselhos municipais (como o COMAFRO e o CMDCA) e das universidades públicas e dos seus setores (UFGD, UEMS, DAC, NEAB, HU-UFGD), a agenda e as notícias só levam:
+  - um alerta que protege a vida ou a saúde da população (uma epidemia, como a de chikungunya em 2026);
+  - um prazo de que depende um direito básico de quem mais precisa (a convocação do Minha Casa, Minha Vida);
+  - um espaço aberto de participação popular na política pública: audiência pública, conferência, o lançamento de uma política que os movimentos disputam (o MS sem Racismo).
+
+  O resto não ganha linha, nem oculta: festas, festivais, cerimônias, homenagens e sessões solenes, esporte e lazer, campanhas de saúde e mutirões de rotina, calendários de matrícula e de vestibular, bolsas e notícias institucionais. Os editais vão para a página Editais. O que um movimento diz ou faz diante de um órgão público é do movimento e entra (o Quintal de Palmares no lançamento do MS sem Racismo, o SIMTED na negociação com a SEMED).
 
 ## Editando a agenda
 
@@ -48,7 +60,7 @@ Os arquivos seguem o formato brasileiro: colunas separadas por ponto e vírgula 
 | `Organização` | não | quem organiza; mais de uma separadas por vírgula, a principal primeiro: `DCE UFGD, ADUF Dourados` |
 | `Setor` | não | o setor de quem organiza (veja abaixo); a coluna também pode se chamar `Categoria` |
 | `Local` | não | Praça Antônio João; `Online` para atividades virtuais |
-| `Cidade` | não | vazia = Dourados. Preencha só quando for em outra cidade: `Campo Grande` |
+| `Cidade` | não | vazia = Dourados, e fica vazia: a agenda só tem o que acontece em Dourados (veja "O que entra na agenda e nas notícias") |
 | `Descrição` | não | uma ou duas frases simples: o que é e quem pode participar |
 | `Contato` | não | Ana – (67) 90000-0000. Celulares viram link de WhatsApp no site |
 | `Link` | não | inscrição, formulário, vaquinha, transmissão |
@@ -76,7 +88,7 @@ Linhas visíveis sem título ou com data inválida (ou sem o ano) não entram no
 
 ### De onde vieram as atividades
 
-As linhas atuais (até 05/11/2026 num arquivo só, o `data/agenda.csv`) foram montadas a partir de um levantamento dos perfis públicos de Instagram das organizações (15/10/2026, mantido fora deste repositório), com foco em Dourados; cada linha guarda o link do post de origem na coluna `Fonte`. Algumas linhas estão ocultas (`Visível` desmarcado): atividades ainda sem data certa e atividades de outras cidades sem participação de organizações de Dourados. A coluna `Notas internas` diz o que ainda precisa ser confirmado em cada linha.
+As linhas atuais (até 05/11/2026 num arquivo só, o `data/agenda.csv`) foram montadas a partir de um levantamento dos perfis públicos de Instagram das organizações (15/10/2026, mantido fora deste repositório), com foco em Dourados; cada linha guarda o link do post de origem na coluna `Fonte`. Algumas linhas estão ocultas (`Visível` desmarcado): atividades ainda sem data certa ou com algo a confirmar. A coluna `Notas internas` diz o que ainda precisa ser confirmado em cada linha. Em 02/12/2026 saíram da agenda as atividades de outras cidades e as dos órgãos públicos que não eram vitais, visíveis e ocultas (48 linhas), e das notícias as 15 dos órgãos públicos que não eram vitais: estão no histórico do git.
 
 ## Editando as notícias
 
@@ -97,7 +109,7 @@ As notícias ficam em `data/noticias/` (`NEWS_DIR`), do mesmo jeito que a agenda
 | `Visível` | não | desmarcada = rascunho, não aparece |
 | `Notas internas` | não | anotações da equipe (de qual relatório veio, o que falta confirmar); o arquivo é público |
 
-Toda notícia vem de um post da organização (ou de um órgão público), com o link junto; nada suposto nem inventado. As primeiras 15 vieram dos relatórios do levantamento, com as citações conferidas.
+Toda notícia vem de um post da organização (ou de um órgão público, só quando é vital: veja "O que entra na agenda e nas notícias"), com o link junto; nada suposto nem inventado. As primeiras 15 vieram dos relatórios do levantamento, com as citações conferidas.
 
 ## Editando os editais
 
@@ -147,7 +159,7 @@ O script abre uma janela do navegador e lê o feed "Seguindo" da conta da varred
 python3 tools/instagram/scan.py --perfis
 ```
 
-**O que ele guarda.** Tudo vai para `tools/instagram/dumps/<dia-hora>/`, fora do git: um `README.md` com o resumo, um arquivo por página e as imagens em `img/` (pelo feed, só as páginas com posts novos têm arquivo, e o `feed.md` lista todos os posts que o feed mostrou e para que página cada um foi). Daí é só pedir a um agente (ou ler você mesmo) para transformar o que interessa em atividades e notícias. Se a varredura parar no meio, rode de novo: cada página continua de onde parou.
+**O que ele guarda.** Tudo vai para `tools/instagram/dumps/<dia-hora>/`, fora do git: um `README.md` com o resumo, um arquivo por página e as imagens em `img/` (pelo feed, só as páginas com posts novos têm arquivo, e o `feed.md` lista todos os posts que o feed mostrou e para que página cada um foi). Daí é só pedir a um agente (ou ler você mesmo) para transformar o que interessa em atividades e notícias, pela regra de "O que entra na agenda e nas notícias". Se a varredura parar no meio, rode de novo: cada página continua de onde parou.
 
 **A lista.** São as páginas que acompanhamos: todas as organizações do levantamento que têm Instagram, tenham ou não aparecido na agenda ou nas notícias, mais as que a equipe acrescentar. Em `pages.json`, cada página é uma linha:
 

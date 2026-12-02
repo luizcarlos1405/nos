@@ -7,7 +7,7 @@ related_targets: ["index.html"]
 
 # Surface: Notícias (noticias.html)
 
-Scope: the news of the organizations: what they won, lost, warn about or report (Conquista, Perda, Alerta, Informe; public-service alerts too), picked by the NOS team from their posts and the survey reports; the story the team leads with, the weeks, filters by organization and kind, older months on asking, a story in the agenda's panel with its source post, its activity in the agenda and the WhatsApp message; and the third door on Início. Visitor mode: **Read**. Phone-first; the desk adds the panel as a column. Only current features.
+Scope: the news of the organizations: what they won, lost, warn about or report (Conquista, Perda, Alerta, Informe; from public bodies only what is vital, since 2026-12-02), picked by the NOS team from their posts and the survey reports; the story the team leads with, the weeks, filters by organization and kind, older months on asking, a story in the agenda's panel with its source post, its activity in the agenda and the WhatsApp message; and the third door on Início. Visitor mode: **Read**. Phone-first; the desk adds the panel as a column. Only current features.
 
 Audience/job: people of the network and of the city learn what is at stake for the organizations of Dourados, see where each story came from, and pass it on to their WhatsApp groups.
 
