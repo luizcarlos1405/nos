@@ -55,27 +55,6 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:ev-2026-09-07-desfile-de-7-de-setembro-com-o-comafro@nos.dourados.socia
- l
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260907
-DTEND;VALUE=DATE:20260908
-SUMMARY:Desfile de 7 de Setembro com o COMAFRO
-LOCATION:Av. Marcelino Pires\, Dourados/MS
-DESCRIPTION:Organização: COMAFRO (Conselho Municipal de Defesa e Desenvol
- vimento dos Direitos Afro-brasileiros de Dourados)\nTipo: Ato\nHorário a 
- confirmar\n\nO COMAFRO\, conselho municipal dos direitos afro-brasileiros 
- de Dourados\, participou do desfile de 7 de Setembro na Av. Marcelino Pire
- s com a mensagem “Nosso lugar é em todo lugar”.\n\nFonte: https://www
- .instagram.com/comafrodourados/reel/DdBPvKsOrWD/\n\nNa agenda do NOS Doura
- dos: https://nos.dourados.social/agenda#ev-2026-09-07-desfile-de-7-de-sete
- mbro-com-o-comafro
-URL:https://nos.dourados.social/agenda#ev-2026-09-07-desfile-de-7-de-setemb
- ro-com-o-comafro
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-2026-09-07-32-grito-dos-excluidos-e-excluidas@nos.dourados.social
 DTSTAMP:19700101T000000Z
 DTSTART:20260907T120000Z
@@ -350,27 +329,6 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:ev-2026-10-16-inscricoes-para-a-caminhada-ecologica-e-o-desafio-ecologi
- co@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261016
-DTEND;VALUE=DATE:20261030
-SUMMARY:Inscrições para a Caminhada Ecológica e o Desafio Ecológico
-DESCRIPTION:Organização: UFGD (Universidade Federal da Grande Dourados)\n
- Tipo: Prazo\n\nPeríodo de inscrição para a Caminhada Ecológica de Dour
- ados (31/10) e para o Desafio Ecológico (26 a 30/10). A inscrição é fe
- ita com a doação de 1 kg de alimento não perecível ou R$ 10\, usados n
- a compra de alimentos para a AGECOLD\, e pode fechar antes se as vagas aca
- barem. Participação da UFGD e do SINTEF na Caminhada.\n\nFonte: https://
- www.instagram.com/corrida.ufgd/p/DdkPd-dFOZ9/\n\nNa agenda do NOS Dourados
- : https://nos.dourados.social/agenda#ev-2026-10-16-inscricoes-para-a-camin
- hada-ecologica-e-o-desafio-ecologico
-URL:https://nos.dourados.social/agenda#ev-2026-10-16-inscricoes-para-a-cami
- nhada-ecologica-e-o-desafio-ecologico
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-2026-10-18-almoco-dos-educadores@nos.dourados.social
 DTSTAMP:19700101T000000Z
 DTSTART:20261018T150000Z
@@ -410,28 +368,6 @@ URL:https://nos.dourados.social/agenda#ev-2026-10-20-conselho-de-entidades-
  de-base-extraordinario
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-10-22-consulta-publica-da-politica-e-do-plano-de-arte-e-cultura
- -da@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261022
-DTEND;VALUE=DATE:20261109
-SUMMARY:Consulta pública da Política e do Plano de Arte e Cultura da UFGD
-LOCATION:Online
-DESCRIPTION:Organização: DAC UFGD (Diretoria de Arte e Cultura da UFGD)\n
- Tipo: Prazo\n\nEstudantes\, docentes e técnicos-administrativos da UFGD p
- odem ler as minutas e enviar sugestões para a Política Institucional de 
- Arte e Cultura e para o Plano Institucional de Arte e Cultura 2027–2032\
- , por formulários eletrônicos.\n\nLink: https://docs.google.com/forms/d/
- e/1FAIpQLSdftHXLa3L53DnAoyMOE30s1Lt5q5kE73-SGFJRYWSLqTxGAg/viewform\nFonte
- : https://www.instagram.com/culturaufgd/p/DezK7foDgZJ/\n\nNa agenda do NOS
-  Dourados: https://nos.dourados.social/agenda#ev-2026-10-22-consulta-publi
- ca-da-politica-e-do-plano-de-arte-e-cultura-da
-URL:https://nos.dourados.social/agenda#ev-2026-10-22-consulta-publica-da-po
- litica-e-do-plano-de-arte-e-cultura-da
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-10-22-assembleia-geral-dos-e-das-estudantes-da-ufgd@nos.dourado
@@ -475,27 +411,6 @@ URL:https://nos.dourados.social/agenda#ev-2026-10-23-ato-em-defesa-da-democ
  racia-e-contra-as-perseguicoes-nas-uni
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-10-26-desafio-ecologico-da-caminhada-ecologica-de-dourados@nos.
- dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261026
-DTEND;VALUE=DATE:20261031
-SUMMARY:Desafio Ecológico da Caminhada Ecológica de Dourados
-LOCATION:AGECOLD (entrega dos materiais)\, Dourados/MS
-DESCRIPTION:Organização: UFGD (Universidade Federal da Grande Dourados)\n
- Tipo: Campanha\n\nOs participantes da Caminhada Ecológica coletam\, separ
- am e acondicionam materiais recicláveis e os entregam na AGECOLD. Os melh
- ores resultados\, pela quantidade e pela qualidade da separação e da lim
- peza\, recebem o Troféu Ecológico.\n\nFonte: https://www.instagram.com/c
- orrida.ufgd/reel/DfACFW_xkcb/\n\nNa agenda do NOS Dourados: https://nos.do
- urados.social/agenda#ev-2026-10-26-desafio-ecologico-da-caminhada-ecologic
- a-de-dourados
-URL:https://nos.dourados.social/agenda#ev-2026-10-26-desafio-ecologico-da-c
- aminhada-ecologica-de-dourados
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-10-27-fim-das-inscricoes-de-expositores-da-feira-afro-zumbi-viv
@@ -594,29 +509,6 @@ URL:https://nos.dourados.social/agenda#ev-2026-10-31-ultimo-dia-de-oficinas
  -do-projeto-50-em-cena
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-10-31-caminhada-ecologica-de-dourados@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261031T120000Z
-DTEND:20261031T130000Z
-SUMMARY:Caminhada Ecológica de Dourados
-LOCATION:AGECOLD / Parque Arnulpho Fioravante\, Dourados/MS
-DESCRIPTION:Organização: UFGD (Universidade Federal da Grande Dourados)\n
- Tipo: Caminhada\n\nCaminhada organizada pela UFGD para unir saúde\, suste
- ntabilidade e cidadania\, com concentração e alongamento às 8h na AGECO
- LD e percurso de aproximadamente 4 km pelo Parque Arnulpho Fioravante\, pa
- ra todas as idades. A programação tem também uma Exposição de Projeto
- s da UFGD sobre educação ambiental\, sustentabilidade e saúde. Faça su
- a inscrição pelo link. Vista-se confortavelmente e leve sua garrafinha d
- e água.\n\nLink: https://forms.gle/z5vXreyXZ2546b8KA\nFonte: https://www.
- instagram.com/corrida.ufgd/p/DdkPd-dFOZ9/\n\nNa agenda do NOS Dourados: ht
- tps://nos.dourados.social/agenda#ev-2026-10-31-caminhada-ecologica-de-dour
- ados
-URL:https://nos.dourados.social/agenda#ev-2026-10-31-caminhada-ecologica-de
- -dourados
-STATUS:CONFIRMED
-TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-10-31-mobilizacao-em-defesa-da-vida-indigena@nos.dourados.socia
@@ -1071,73 +963,6 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ev-2026-11-18-feira-solidaria-das-semanas-integradas-da-consciencia-neg
- ra@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261118T130000Z
-DTEND:20261119T010000Z
-SUMMARY:Feira Solidária das Semanas Integradas da Consciência Negra
-LOCATION:UEMS Dourados – entre os blocos B e E
-DESCRIPTION:Organização: UEMS (Universidade Estadual de Mato Grosso do Su
- l)\nTipo: Feira\n\nFeira das Semanas Integradas da Consciência Negra da U
- EMS\, com integração\, cultura\, gastronomia\, artesanato e diversidade:
-  diálogo e reflexão para a construção de uma sociedade mais justa.\n\n
- Fonte: https://www.instagram.com/neab_ufgd/p/Dfmo7AkFXJy/\n\nNa agenda do 
- NOS Dourados: https://nos.dourados.social/agenda#ev-2026-11-18-feira-solid
- aria-das-semanas-integradas-da-consciencia-negra
-URL:https://nos.dourados.social/agenda#ev-2026-11-18-feira-solidaria-das-se
- manas-integradas-da-consciencia-negra
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-11-18-vii-mostra-cultural-do-centro-de-formacao-da-ufgd@nos.dou
- rados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261118T220000Z
-DTEND:20261119T010000Z
-SUMMARY:VII Mostra Cultural do Centro de Formação da UFGD
-LOCATION:UFGD – CEUD\, Unidade 1 (Rua João Rosa Góes\, 1761\, Vila Prog
- resso)\, Dourados/MS
-DESCRIPTION:Organizações: UFGD (Universidade Federal da Grande Dourados)\
- , DAC UFGD (Diretoria de Arte e Cultura da UFGD)\nTipo: Cultura\n\nMostra 
- dos resultados do semestre do Centro de Formação da UFGD\, cujas aulas s
- ão dadas por estudantes da universidade: apresentações e atividades dos
-  cursos de inglês\, espanhol\, francês e português para estrangeiros\, 
- e o reforço escolar em língua portuguesa e matemática feito com estudan
- tes da Escola Clori Benedetti. Aberta a toda a comunidade.\n\nFonte: https
- ://www.instagram.com/culturaufgd/p/DfkHmHYzlz1/\n\nNa agenda do NOS Dourad
- os: https://nos.dourados.social/agenda#ev-2026-11-18-vii-mostra-cultural-d
- o-centro-de-formacao-da-ufgd
-URL:https://nos.dourados.social/agenda#ev-2026-11-18-vii-mostra-cultural-do
- -centro-de-formacao-da-ufgd
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-11-19-sarau-vozes-da-diversidade-edicao-consciencia-negra@nos.d
- ourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261119T140000Z
-DTEND:20261119T170000Z
-SUMMARY:Sarau Vozes da Diversidade – Edição Consciência Negra
-LOCATION:UFGD – Centro de Convivência\, Dourados/MS
-DESCRIPTION:Organizações: NEAB UFGD (Núcleo de Estudos Afro-Brasileiros 
- da UFGD)\, UFGD (Universidade Federal da Grande Dourados)\, DAC UFGD (Dire
- toria de Arte e Cultura da UFGD)\, Comunidade Africana em Dourados\nTipo: 
- Cultura\n\n1ª edição Consciência Negra do Sarau Vozes da Diversidade d
- a UFGD: apresentações artísticas e culturais\, performances e música\,
-  valorizando o protagonismo e as expressões culturais negras\, em celebra
- ção ao Dia da Consciência Negra.\n\nFonte: https://www.instagram.com/pr
- oaf.ufgd/p/DfpmY6KBv4Q/\n\nNa agenda do NOS Dourados: https://nos.dourados
- .social/agenda#ev-2026-11-19-sarau-vozes-da-diversidade-edicao-consciencia
- -negra
-URL:https://nos.dourados.social/agenda#ev-2026-11-19-sarau-vozes-da-diversi
- dade-edicao-consciencia-negra
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-2026-11-20-7-feira-afro-zumbi-vive@nos.dourados.social
 DTSTAMP:19700101T000000Z
 DTSTART:20261120T210000Z
@@ -1284,30 +1109,6 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:ev-2026-11-24-noite-de-homenagens-e-entrega-do-diploma-zumbi-dos-palmar
- es@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261124T230000Z
-DTEND:20261125T000000Z
-SUMMARY:Noite de Homenagens e entrega do Diploma Zumbi dos Palmares
-LOCATION:Câmara Municipal de Dourados – Av. Marcelino Pires\, 3.600\, Ja
- rdim Paulista (Shopping Avenida Center)
-DESCRIPTION:Organização: Câmara Municipal de Dourados\nTipo: Homenagem\n
- \nNo mês da Consciência Negra\, a Câmara Municipal entrega o Diploma Zu
- mbi dos Palmares – Edição 2026\, honraria a cinco personalidades que c
- ontribuem para o fortalecimento da comunidade negra nas áreas cultural\, 
- política\, social\, educacional e religiosa: Ariovaldo de Paula Ortiz\, T
- hiago Coelho Silva\, Alice Rocha\, Reinaldo dos Santos e Jucilene Duarte A
- costa\, conhecida como OyaMatambureci.\n\nFonte: https://www.instagram.com
- /p/DgFoJp2ye28/\n\nNa agenda do NOS Dourados: https://nos.dourados.social/
- agenda#ev-2026-11-24-noite-de-homenagens-e-entrega-do-diploma-zumbi-dos-pa
- lmares
-URL:https://nos.dourados.social/agenda#ev-2026-11-24-noite-de-homenagens-e-
- entrega-do-diploma-zumbi-dos-palmares
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-2026-11-25-ato-nacional-de-combate-ao-feminicidio-e-de-luta-pelos-di
  rei@nos.dourados.social
 DTSTAMP:19700101T000000Z
@@ -1399,30 +1200,6 @@ URL:https://nos.dourados.social/agenda#ev-2026-11-26-audiencia-publica-povo
  s-ancestrais-intolerancia-resistencia-
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-11-27-festival-melhor-idade-de-mato-grosso-do-sul-2026@nos.dour
- ados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261127
-DTEND;VALUE=DATE:20261201
-SUMMARY:Festival Melhor Idade de Mato Grosso do Sul 2026
-LOCATION:CTG Querência do Sul – Rodovia Dourados–Itahum
-DESCRIPTION:Organizações: Fundesporte (Fundação de Desporto e Lazer de 
- Mato Grosso do Sul)\, Prefeitura de Dourados\nTipo: Festival\n\nFestival e
- stadual da pessoa idosa\, do Governo de Mato Grosso do Sul (Setesc e Funde
- sporte) em parceria com a Prefeitura de Dourados\, com delegações de 32 
- municípios: competições de dança de salão nas categorias 60+ e 70+\, 
- apresentações de dança coreografada (folclórica\, livre e regional) e 
- as disputas de Miss e Mister Melhor Idade. A abertura foi na sexta (27)\; 
- no domingo (29)\, cerimônia de premiação e encerramento com baile flash
- back.\n\nFonte: https://www.instagram.com/p/DgIRJnkFi1z/\n\nNa agenda do N
- OS Dourados: https://nos.dourados.social/agenda#ev-2026-11-27-festival-mel
- hor-idade-de-mato-grosso-do-sul-2026
-URL:https://nos.dourados.social/agenda#ev-2026-11-27-festival-melhor-idade-
- de-mato-grosso-do-sul-2026
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-11-27-roda-oficial-da-escola-matumbe-de-capoeira-angola@nos.dou
@@ -1691,31 +1468,6 @@ DESCRIPTION:Organizações: House of Bombshell\, Ballroom Dourados\nTipo: F
  hells
 URL:https://nos.dourados.social/agenda#ev-2026-12-05-grande-natal-das-bombs
  hells
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-12-11-cerimonia-de-concessao-dos-titulos-de-doutora-honoris-cau
- sa-@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261211T180000Z
-DTEND:20261211T190000Z
-SUMMARY:Cerimônia de concessão dos títulos de Doutora Honoris Causa e Pr
- ofessora Emérita
-LOCATION:UEMS Dourados – Auditório Central da Cidade Universitária
-DESCRIPTION:Organização: UEMS (Universidade Estadual de Mato Grosso do Su
- l)\nTipo: Cerimônia\n\nA UEMS concede o título de Doutora Honoris Causa 
- a Genoveva Roberto\, liderança indígena da Aldeia Mãe Terra\, em Mirand
- a\, e mestra ceramista do povo Kinikinau há mais de 60 anos\, e o de Prof
- essora Emérita\, em homenagem póstuma\, a Leocádia Aglaé Petry Leme\, 
- primeira reitora eleita da UEMS (1994 a 2003) e ex-secretária estadual de
-  Educação. Aberta ao público\, com transmissão pelo canal da UEMS no Y
- ouTube.\n\nLink: https://www.youtube.com/@uemsoficial\nFonte: https://www.
- instagram.com/uemsoficial/p/Df2FG-xm13X/\n\nNa agenda do NOS Dourados: htt
- ps://nos.dourados.social/agenda#ev-2026-12-11-cerimonia-de-concessao-dos-t
- itulos-de-doutora-honoris-causa-
-URL:https://nos.dourados.social/agenda#ev-2026-12-11-cerimonia-de-concessao
- -dos-titulos-de-doutora-honoris-causa-
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
