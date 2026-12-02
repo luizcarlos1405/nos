@@ -204,30 +204,6 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:ev-2026-09-30-mobilizacao-da-classe-trabalhadora@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20260930T180000Z
-DTEND:20260930T190000Z
-SUMMARY:Mobilização da Classe Trabalhadora
-LOCATION:Praça Ary Coelho (concentração)\, com caminhada até a Praça d
- a Esplanada\, Campo Grande
-DESCRIPTION:Organizações: SIMTED (Sindicato Municipal dos Trabalhadores e
-  Trabalhadoras em Educação de Dourados)\, ADUF Dourados (Associação de
-  Docentes da UFGD)\, SINTEF (Sindicato dos Trabalhadores em Educação das
-  Instituições Federais)\nTipo: Ato\n\nPasseata estadual de sindicatos e 
- movimentos sociais contra a escala 6x1\, a violência contra as mulheres e
-  o desconto de 14% nas aposentadorias\, e em defesa da democracia. O SIMTE
- D levou ônibus de Dourados e a ADUF Dourados ofereceu vagas a docentes si
- ndicalizados\, com saída às 8h.\n\nContato: SIMTED: (67) 3421-3749\, (67
- ) 98457-6580\, (67) 98457-5974\nFonte: https://www.instagram.com/simteddou
- rados/p/Dd1XtIVlky8/\n\nNa agenda do NOS Dourados: https://nos.dourados.so
- cial/agenda#ev-2026-09-30-mobilizacao-da-classe-trabalhadora
-URL:https://nos.dourados.social/agenda#ev-2026-09-30-mobilizacao-da-classe-
- trabalhadora
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-2026-10-03-fim-das-inscricoes-de-chapas-para-a-eleicao-do-simted@nos
  .dourados.social
 DTSTAMP:19700101T000000Z
@@ -842,25 +818,6 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:ev-2026-11-09-xiii-encontro-nacional-de-estudantes-indigenas-enei@nos.d
- ourados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261109
-DTEND;VALUE=DATE:20261114
-SUMMARY:XIII Encontro Nacional de Estudantes Indígenas (ENEI)
-LOCATION:UNILA\, Foz do Iguaçu (PR)
-DESCRIPTION:Organizações: ENEI\, UNILA\nTipo: Encontro\n\nEncontro nacion
- al de estudantes indígenas\, com trocas\, debates e saberes para fortalec
- er as lutas dos estudantes indígenas dentro e fora da universidade.\n\nFo
- nte: https://www.instagram.com/kuna_aranduha/reel/DfFAE_whbKb/\n\nNa agend
- a do NOS Dourados: https://nos.dourados.social/agenda#ev-2026-11-09-xiii-e
- ncontro-nacional-de-estudantes-indigenas-enei
-URL:https://nos.dourados.social/agenda#ev-2026-11-09-xiii-encontro-nacional
- -de-estudantes-indigenas-enei
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-2026-11-10-natal-solidario-arrecadacao-de-brinquedos-da-ladip-e-do-d
  ce-@nos.dourados.social
 DTSTAMP:19700101T000000Z
@@ -947,29 +904,6 @@ DESCRIPTION:Organização: PT Dourados\nTipo: Festa\n\nComemoração da vit
  -vitoria-em-dourados
 URL:https://nos.dourados.social/agenda#ev-2026-11-13-festa-da-vitoria-em-do
  urados
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-11-14-dia-de-vivencia-em-agroecologia-e-contra-os-agrotoxicos@n
- os.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261114T110000Z
-DTEND:20261114T200000Z
-SUMMARY:Dia de vivência em agroecologia e contra os agrotóxicos
-LOCATION:Tekoha Guyra Kambi’y (saída da biblioteca da UFGD)\, Dourados/M
- S
-DESCRIPTION:Organização: MST (Movimento dos Trabalhadores Rurais Sem Terr
- a)\nTipo: Formação\n\nDia de vivência em agroecologia e contra os agrot
- óxicos no Tekoha Guyra Kambi’y. A saída é às 7h da biblioteca da UFG
- D\, com retorno às 16h e refeição no local. É preciso se inscrever pel
- o formulário\; levar água\, protetor solar\, pratos e talheres.\n\nLink:
-  https://forms.gle/yePvcpdXikWYPetV8\nFonte: https://www.instagram.com/mst
- matogrossodosul/p/DfS3OvVz-GV/\n\nNa agenda do NOS Dourados: https://nos.d
- ourados.social/agenda#ev-2026-11-14-dia-de-vivencia-em-agroecologia-e-cont
- ra-os-agrotoxicos
-URL:https://nos.dourados.social/agenda#ev-2026-11-14-dia-de-vivencia-em-agr
- oecologia-e-contra-os-agrotoxicos
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
@@ -1204,30 +1138,6 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:ev-2026-11-20-27-congresso-do-dce-uems@nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261120
-DTEND;VALUE=DATE:20261123
-SUMMARY:27º Congresso do DCE UEMS
-LOCATION:UEMS – Unidade de Mundo Novo
-DESCRIPTION:Organização: DCE UEMS (Diretório Central dos e das Estudante
- s da UEMS)\nTipo: Congresso\n\nCongresso dos estudantes da UEMS\, no ano e
- m que o DCE faz 30 anos\, para construir políticas de permanência\, ensi
- no de qualidade e infraestrutura\, com debates\, palestras\, cultura e int
- egração entre as unidades. A inscrição (R$ 80 ampla concorrência\, R$
-  40 cotistas) inclui transporte de ida e volta da unidade\, alojamento (le
- var barraca e colchão)\, três refeições por dia\, certificado de 40 ho
- ras complementares\, duas festas temáticas (Pool Party no dia 20 e Hallow
- een no dia 21) e kit. Inscrições até 13/11\, pelo link na bio do DCE.\n
- \nLink: https://linktr.ee/dce.uems\nFonte: https://www.instagram.com/dceue
- ms/reel/DfF_ttoz0CG/\n\nNa agenda do NOS Dourados: https://nos.dourados.so
- cial/agenda#ev-2026-11-20-27-congresso-do-dce-uems
-URL:https://nos.dourados.social/agenda#ev-2026-11-20-27-congresso-do-dce-ue
- ms
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-2026-11-20-7-feira-afro-zumbi-vive@nos.dourados.social
 DTSTAMP:19700101T000000Z
 DTSTART:20261120T210000Z
@@ -1423,27 +1333,6 @@ URL:https://nos.dourados.social/agenda#ev-2026-11-25-ato-nacional-de-combat
  e-ao-feminicidio-e-de-luta-pelos-direi
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-11-26-apg-ufgd-no-30-congresso-nacional-de-pos-graduandos-cnpg@
- nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261130
-SUMMARY:APG UFGD no 30º Congresso Nacional de Pós-Graduandos (CNPG)
-LOCATION:Vitória (ES)
-DESCRIPTION:Organizações: ANPG\, APG UFGD (Associação de Pós-Graduando
- s da UFGD)\nTipo: Congresso\n\n30º Congresso Nacional de Pós-Graduandos\
- , promovido pela Associação Nacional de Pós-Graduandos (ANPG). A APG UF
- GD vai ao congresso\, com apoio institucional da Pró-Reitoria de Ensino d
- e Pós-Graduação e Pesquisa da UFGD e do SINTEF.\n\nFonte: https://www.i
- nstagram.com/apgufgd/p/Dfk63LEvk0i/\n\nNa agenda do NOS Dourados: https://
- nos.dourados.social/agenda#ev-2026-11-26-apg-ufgd-no-30-congresso-nacional
- -de-pos-graduandos-cnpg
-URL:https://nos.dourados.social/agenda#ev-2026-11-26-apg-ufgd-no-30-congres
- so-nacional-de-pos-graduandos-cnpg
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-11-26-campanha-de-natal-da-retomada-yvu-vera-2-arrecadacao-de-b
@@ -1650,53 +1539,6 @@ URL:https://nos.dourados.social/agenda#ev-2026-11-29-vernissage-da-exposica
  o-adeus-de-adriano-paes
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-11-30-rodantes-pela-rota-bioceanica-circo-le-chapeau-em-nioaque
- @nos.dourados.social
-DTSTAMP:19700101T000000Z
-DTSTART:20261130T170000Z
-DTEND:20261130T180000Z
-SUMMARY:Rodantes pela Rota Bioceânica: Circo Le Chapeau em Nioaque
-LOCATION:Centro Comunitário Cornélio Lisboa\, Aldeia Brejão\, Nioaque
-DESCRIPTION:Organização: Circo Le Chapeau\nTipo: Espetáculo\n\nPrimeira 
- parada da circulação “Rodantes pela Rota Bioceânica”\, do Circo Le 
- Chapeau\, companhia circense de Dourados que leva três apresentações e 
- uma oficina a Nioaque\, Jardim e Porto Murtinho. Entrada gratuita. Com o a
- poio da Prefeitura de Nioaque e do Circo das Artes – Céu de Lona\; proj
- eto contemplado pela Política Nacional Aldir Blanc (PNAB)\, no Edital Cir
- co nº 024/2025 da Fundação de Cultura e do Governo de Mato Grosso do Su
- l.\n\nFonte: https://www.instagram.com/p/DgOJaC-s4Ik/\n\nNa agenda do NOS 
- Dourados: https://nos.dourados.social/agenda#ev-2026-11-30-rodantes-pela-r
- ota-bioceanica-circo-le-chapeau-em-nioaque
-URL:https://nos.dourados.social/agenda#ev-2026-11-30-rodantes-pela-rota-bio
- ceanica-circo-le-chapeau-em-nioaque
-STATUS:CONFIRMED
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:ev-2026-12-01-oficina-reciclacirco-do-circo-le-chapeau-em-jardim@nos.do
- urados.social
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261205
-SUMMARY:Oficina “ReciclaCirco” do Circo Le Chapeau em Jardim
-LOCATION:Sede da ONG Arte Viva\, Jardim
-DESCRIPTION:Organização: Circo Le Chapeau\nTipo: Oficina\n\nOficina de ci
- rco da circulação “Rodantes pela Rota Bioceânica”\, do Circo Le Cha
- peau\, companhia circense de Dourados: criar materiais circenses a partir 
- de materiais recicláveis e trabalhar técnicas de acrobacias coletivas e 
- malabarismo\, na sede da ONG Arte Viva\, parceira do circo em Jardim. A va
- ga se garante pelo formulário da bio do Circo Le Chapeau\; dúvidas por m
- ensagem ou pelo WhatsApp. Projeto contemplado pela PNAB\, por meio da Fund
- ação de Cultura e do Governo de Mato Grosso do Sul.\n\nContato: (67) 991
- 76-6804 (WhatsApp)\nFonte: https://www.instagram.com/p/DgI8Vr5sowN/\n\nNa 
- agenda do NOS Dourados: https://nos.dourados.social/agenda#ev-2026-12-01-o
- ficina-reciclacirco-do-circo-le-chapeau-em-jardim
-URL:https://nos.dourados.social/agenda#ev-2026-12-01-oficina-reciclacirco-d
- o-circo-le-chapeau-em-jardim
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-2026-12-01-assembleia-do-simted-representantes-do-fundeb-e-delegados
