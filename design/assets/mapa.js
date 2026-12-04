@@ -42,7 +42,7 @@ export const PLACES = [
     place: 'Centro Comunitário do Canaã', bairro: 'Parque Res. Pelicano', address: 'R. Projetada B, 18',
     lat: -22.209946, lon: -54.770436, phone: '67 99126-9806', instagram: 'projetobioginga',
     sessions: [[1, '19h30', '20h30'], [4, '19h30', '20h30']], revised: '28/09/2026' },
-  { n: 6, id: 'casulo', layer: 'capoeira', group: 'Camará Capoeira', who: 'Professor Ned',
+  { n: 6, id: 'casulo', layer: 'capoeira', group: 'Camará Capoeira', who: 'Contra Mestre Ned',
     place: 'Casulo – Espaço de Cultura e Arte', bairro: 'Parque Alvorada', address: 'R. Reinaldo Bianchi, 398',
     lat: -22.215809, lon: -54.835341, phone: '', instagram: 'casulodourados',
     sessions: [[4, '19h30', '20h30', 'Infantil'], [4, '20h30', '21h30', 'Juvenil e adulto'],
