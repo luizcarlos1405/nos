@@ -1472,6 +1472,29 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:ev-2026-12-06-2-encontro-da-ginga-camara-capoeira-e-1-batizado-e-gradua
+ cao@nos.dourados.social
+DTSTAMP:19700101T000000Z
+DTSTART:20261206T130000Z
+DTEND:20261206T160000Z
+SUMMARY:2º Encontro da Ginga – Camará Capoeira e 1º Batizado e Gradua
+ ção da Capoeira Cultivar
+LOCATION:Casulo – Rua Reinaldo Bianchi\, 398\, Parque Alvorada\, Dourados
+ /MS
+DESCRIPTION:Organizações: Camará Capoeira\, Casulo (Casulo – Espaço d
+ e Cultura e Arte)\nTipo: Cultura\n\nManhã de capoeira no Casulo\, dentro 
+ da III Mostra Cultivar\, a mostra das turmas do Programa Cultivar: o 2º E
+ ncontro da Ginga do grupo Camará Capoeira e o primeiro batizado e gradua
+ ção da Capoeira Cultivar. Organização do Contramestre Everton Ned e do
+  Casulo\, com supervisão do Mestre Marcos Mattos.\n\nNa agenda do NOS Dou
+ rados: https://nos.dourados.social/agenda#ev-2026-12-06-2-encontro-da-ging
+ a-camara-capoeira-e-1-batizado-e-graduacao
+URL:https://nos.dourados.social/agenda#ev-2026-12-06-2-encontro-da-ginga-ca
+ mara-capoeira-e-1-batizado-e-graduacao
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:ev-2026-12-12-10-mostra-sucata-cultural-castelo-ra-tim-bum@nos.dourados
  .social
 DTSTAMP:19700101T000000Z
